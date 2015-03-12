@@ -3,4 +3,4 @@
 Here you will find different resources relating specifcally to the SDL Library for Android 
 
 Topics
-* All about Multiplexing
+* [All About Multiplexing](https://github.com/smartdevicelink/sdl_android/wiki/All-About-Multiplexing)
