@@ -40,6 +40,47 @@ If you already have a specific broadcast receiver for SDL, skip to step 2 in the
 1. Create a new class that extends com.smartdevicelink.transport.SdlBroadcastReceiver. Skip to step 3.
 2. Change your specific broadcast receiver for SDL's parent class to com.smartdevicelink.transport.SdlBroadcastReceiver.
 3. Implement the abstract methods. Here is an example:
-code
+```Java
+public class SdlReceiver extends com.smartdevicelink.transport.SdlBroadcastReceiver {
+	private static final String TAG = "Sdl Receiver";
+
+	@Override
+	public Class defineLocalSdlRouterClass() {
+		return SdlRouterService.class; //Our local router service
+	}
+
+	@Override
+	public void onSdlEnabled(Context context) {
+		Log.e(TAG, "SDL Enabled");
+		Intent startIntent = new Intent(context, SdlService.class);
+		startIntent.putExtra(FORCE_TRANSPORT_CONNECTED, true);
+		context.startService(startIntent);
+	}
+
+	@Override
+	public void onSdlDisabled(Context context) {
+		Intent startIntent = new Intent(context, SdlService.class);
+		context.stopService(startIntent);
+		
+	}
+```
 
 4. Make sure if you overwrite onReceive that you call super.onReceive(), this is required.
+
+5. Add the proper intent filters to your manifest.
+```XML
+        <receiver android:enabled="true" android:name=".SdlReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED"/>
+                <action android:name="sdl.router.startservice"/>    
+            </intent-filter>        
+        </receiver>
+```
+
+## SDL Router Service
+It is required that every app have their own implementation of the router service included in their project. However, it's a very simple process.
+
+1. First you just need to create a new class "SdlRouterService.java" in your project. Please note it must be named this exactly!
+2. Add the service to your manifest with the following intent filters.
