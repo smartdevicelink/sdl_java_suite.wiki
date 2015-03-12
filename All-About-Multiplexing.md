@@ -40,31 +40,29 @@ If you already have a specific broadcast receiver for SDL, skip to step 2 in the
 1. Create a new class that extends com.smartdevicelink.transport.SdlBroadcastReceiver. Skip to step 3.
 2. Change your specific broadcast receiver for SDL's parent class to com.smartdevicelink.transport.SdlBroadcastReceiver.
 3. Implement the abstract methods. Here is an example:
-```Java
-public class SdlReceiver extends com.smartdevicelink.transport.SdlBroadcastReceiver {
-	private static final String TAG = "Sdl Receiver";
+   ```Java
+    public class SdlReceiver extends com.smartdevicelink.transport.SdlBroadcastReceiver {
+	   private static final String TAG = "Sdl Receiver";
 
-	@Override
-	public Class defineLocalSdlRouterClass() {
+	   @Override
+	   public Class defineLocalSdlRouterClass() {
 		return SdlRouterService.class; //Our local router service
-	}
+	   }
 
-	@Override
-	public void onSdlEnabled(Context context) {
+	   @Override
+	   public void onSdlEnabled(Context context) {
 		Log.e(TAG, "SDL Enabled");
 		Intent startIntent = new Intent(context, SdlService.class);
 		startIntent.putExtra(FORCE_TRANSPORT_CONNECTED, true);
 		context.startService(startIntent);
-	}
+	   }
 
-	@Override
-	public void onSdlDisabled(Context context) {
+	    @Override
+	    public void onSdlDisabled(Context context) {
 		Intent startIntent = new Intent(context, SdlService.class);
-		context.stopService(startIntent);
-		
-	}
-```
-
+		context.stopService(startIntent);	
+	    }
+    ```
 4. Make sure if you overwrite onReceive that you call super.onReceive(), this is required.
 
 5. Add the proper intent filters to your manifest.
