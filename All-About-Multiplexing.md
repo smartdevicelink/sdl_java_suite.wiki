@@ -63,7 +63,7 @@ If you already have a specific broadcast receiver for SDL, skip to step 2 in the
 		    context.stopService(startIntent);	
 	    }
     ```
-4. Make sure if you overwrite onReceive that you call super.onReceive(), this is required.
+4. Make sure if you overwrite onReceive that you call super.onReceive(), _**this is required.**_
 
 5. Add the proper intent filters to your manifest.
 ```XML
@@ -82,3 +82,7 @@ It is required that every app have their own implementation of the router servic
 
 1. First you just need to create a new class "SdlRouterService.java" in your project. Please note it must be named this exactly!
 2. Add the service to your manifest with the following intent filters.
+
+
+##SDL Service
+While the currently SDL library doesn't include a base service to extend upon, it is likely assumed that all/most of the SDL proxy management will happen in background service. The SDL services lifecycle should  start when the SDL broadcast receiver receives a callback for onSDLEnabled and ended when the onSDLDisabled is hit.
