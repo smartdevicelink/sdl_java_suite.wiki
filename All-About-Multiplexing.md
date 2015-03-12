@@ -14,6 +14,15 @@ Table of Contents
 
 Well not really, but it is pretty cool. 
 
+![Basic Interaction](http://i.imgur.com/vOOXUUs.png)
+
+##Determining Where Packets Should Go
+
+![How packets get to apps](http://i.imgur.com/9A9RRM4.png)
+##How Legacy Mode Works
+
+![How legacy mode works](http://i.imgur.com/Nu1WFC5.png)
+
 
 # Upgrading your app
 
