@@ -66,16 +66,16 @@ If you already have a specific broadcast receiver for SDL, skip to step 2 in the
 4. Make sure if you overwrite onReceive that you call super.onReceive(), _**this is required.**_
 
 5. Add the proper intent filters to your manifest.
-```XML
-        <receiver android:enabled="true" android:name=".SdlReceiver">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED"/>
-                <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
-                <action android:name="android.bluetooth.adapter.action.STATE_CHANGED"/>
-                <action android:name="sdl.router.startservice"/>    
-            </intent-filter>        
-        </receiver>
-```
+    ```XML
+    <receiver android:enabled="true" android:name=".SdlReceiver">
+        <intent-filter>
+            <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            <action android:name="android.bluetooth.device.action.ACL_CONNECTED"/>
+            <action android:name="android.bluetooth.adapter.action.STATE_CHANGED"/>
+            <action android:name="sdl.router.startservice"/>    
+        </intent-filter>        
+    </receiver>
+    ```
 
 In the above example it is assumed that most of the SDL proxy management will happen within a service. More on this in the SDL Service section.
 
@@ -84,16 +84,16 @@ It is required that every app have their own implementation of the router servic
 
 1. First you just need to create a new class "SdlRouterService.java" in your project. **_Please note it must be named this exactly!_** It doesn't need any extra code so it should just look something like this:
     ````Java
-        package com.yourapppackage.sdl;
-        
-        public class SdlRouterService 
-            extends com.smartdevicelink.transport.SdlRouterService {
-        }
+    package com.yourapppackage.sdl;
+    
+    public class SdlRouterService 
+        extends com.smartdevicelink.transport.SdlRouterService {
+    }
     ````
 2. Add the service to your manifest with the following intent filters.
-```XML
+    ```XML
     <service android:name=".sdl.SdlRouterService" android:exported="true" />
-```
+    ```
 
 ##SDL Service
 While the currently SDL library doesn't include a base service to extend upon, it is likely assumed that all/most of the SDL proxy management will happen in background service. The SDL services lifecycle should  start when the SDL broadcast receiver receives a callback for onSDLEnabled and ended when the onSDLDisabled is hit.
