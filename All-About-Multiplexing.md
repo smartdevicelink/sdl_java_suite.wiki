@@ -80,9 +80,17 @@ If you already have a specific broadcast receiver for SDL, skip to step 2 in the
 ## SDL Router Service
 It is required that every app have their own implementation of the router service included in their project. However, it's a very simple process.
 
-1. First you just need to create a new class "SdlRouterService.java" in your project. Please note it must be named this exactly!
+1. First you just need to create a new class "SdlRouterService.java" in your project. Please note it must be named this exactly! It doesn't need any extra code so it should just look something like this:
+    ````Java
+        package com.yourapppackage.sdl;
+        
+        public class SdlRouterService extends com.smartdevicelink.transport.SdlRouterService {
+        }
+    ````
 2. Add the service to your manifest with the following intent filters.
-
+```XML
+    <service android:name=".sdl.SdlRouterService" android:exported="true" />
+```
 
 ##SDL Service
 While the currently SDL library doesn't include a base service to extend upon, it is likely assumed that all/most of the SDL proxy management will happen in background service. The SDL services lifecycle should  start when the SDL broadcast receiver receives a callback for onSDLEnabled and ended when the onSDLDisabled is hit.
