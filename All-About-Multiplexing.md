@@ -91,8 +91,9 @@ It is required that every app have their own implementation of the router servic
     }
     ````
 2. Add the service to your manifest with the following intent filters.
+
     ```XML
-    <service android:name=".sdl.SdlRouterService" android:exported="true" />
+     <service android:name=".sdl.SdlRouterService" android:exported="true" />
     ```
 
 ##SDL Service
