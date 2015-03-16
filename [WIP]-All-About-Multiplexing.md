@@ -26,9 +26,9 @@ The diagram shows the start to finish of the router's read-and-pass system. The 
 
 ##How Legacy Mode Works
 
-![How legacy mode works](http://i.imgur.com/Nu1WFC5.png)
+![How legacy mode works](http://i.imgur.com/nXkn58H.png)
 
-
+Here we take a look on how legacy mode should work. Due to old implementations of SDL in currently used vehicles there is a limitation of one session per RFCOMM/SPP channel. This prevents multiplexing from working as only one app would be able to connect at a time. So instead, when the router service receives a v1 packet it reverts to legacy mode. The router service will disconnect its RFCOMM/SPP channel and send all registered clients a hardware disconnect intent with a flag that is set TRUE for legacy mode. When the clients receive this message, they will destroy their multiplex transport and create a new legacy bluetooth connection. At this point, the interaction would be very similar to how it worked before multiplexing was introduced. The one different here is that once the bluetooth connection is ended, each app sets their legacy flag to false and restarts back into the normal multiplexing mode. The router service also watches for this disconnect; once it receives the intent for the disconnect it will restart it's own listening RFCOMM/SPP channel and await for the next connection.
 # Upgrading your app
 
 There are a few things you need to change to make multiplexing work. The main areas that need work will be:
@@ -103,4 +103,19 @@ It is required that every app have their own implementation of the router servic
     ```
 
 ##SDL Service
-While the currently SDL library doesn't include a base service to extend upon, it is likely assumed that all/most of the SDL proxy management will happen in background service. The SDL services lifecycle should  start when the SDL broadcast receiver receives a callback for onSDLEnabled and ended when the onSDLDisabled is hit.
+While the currently SDL library doesn't include a base service to extend upon, it is likely assumed that all/most of the SDL proxy management will happen in a background service. The SDL services lifecycle should  start when the SDL broadcast receiver receives a callback for onSDLEnabled() and ended when the onSDLDisabled is hit. As seen in the SdlBroadcastReceiver example:
+````Java
+       @Override
+	   public void onSdlEnabled(Context context) {   //This should START the SDL Service lifecycle
+		    Log.d(TAG, "SDL Enabled");
+		    Intent startIntent = new Intent(context, SdlService.class);
+		    startIntent.putExtra(FORCE_TRANSPORT_CONNECTED, true);
+		    context.startService(startIntent);
+	   }
+
+	    @Override
+	    public void onSdlDisabled(Context context) {   //This should END the SDL Service lifecycle
+		    Intent startIntent = new Intent(context, SdlService.class);
+		    context.stopService(startIntent);	
+	    }
+````
