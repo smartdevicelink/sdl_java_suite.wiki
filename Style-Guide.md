@@ -1,6 +1,19 @@
 # Android Style Guide
 
 ## Naming
+All naming should follow [Google's Java naming conventions](http://google.github.io/styleguide/javaguide.html#s5-naming).
+### Package names
+Package names are all lowercase with consecutive words simply concatenated together. There are no spaces/special characters/underscores.  For example,
+
+```java
+com.sdl.newpackage
+```
+NOT
+```java
+com.sdl.new_package
+com.sdl.newPackage
+```
+
 
 ### Functions and variables
 ```java
