@@ -14,7 +14,7 @@ Your first step in getting started with Android development is to download and i
 #### Modifying your AndroidManifest.xml
 
 ```xml
-  <uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.BLUETOOTH"/>
 <!-- Required to check if WiFi is enabled -->
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
