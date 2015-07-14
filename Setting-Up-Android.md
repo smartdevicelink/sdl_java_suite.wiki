@@ -34,3 +34,4 @@ Declare the receiver and specify the intents to receive:
 </intent-filter>
 </receiver>
 ```
+### Adding AppLink™ Code
