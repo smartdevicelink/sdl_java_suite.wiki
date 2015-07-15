@@ -10,7 +10,6 @@ Your first step in getting started with Android development is to download and i
   * [Eclipse IDE for Java Developers](http://www.eclipse.org/downloads/)
   * [Android™ SDK](http://developer.android.com/sdk/)
   * [ADT plug-in for Eclipse](http://developer.android.com/sdk/eclipse-adt.html#installing) - install after Eclipse is installed, and be sure to restart Eclipse after the plug-in installation
-
 #### Modifying your AndroidManifest.xml
 
 ```xml
@@ -86,9 +85,9 @@ protected void onPause() {
      activityOnTop = false;
      super.onPause();
 }
-
+```
 A method for returning the value is needed:
-
+```java
 public boolean isActivityonTop() {
      return activityOnTop;
 }
@@ -98,9 +97,9 @@ A method for returning the value is needed:
 public boolean isActivityonTop() {
      return activityOnTop;
 }
-
+```
 Also, within onResume(), if the service is running and the app is currently connected to SDL®, the lockscreen should be up on the phone:
-
+```java
 protected void onResume() {
      activityOnTop = true;
 
@@ -119,5 +118,312 @@ protected void onResume() {
      }
 
      super.onResume();
+}
+```
+### SdlReceiver.java
+The Android™ implementation of the SdlProxy relies heavily on the OS's Bluetooth intents. When the phone is connected to SDL®, the app needs to create a SdlProxy, which publishes an SDP record for SDL® to connect to. As mentioned previously, a SdlProxy cannot be re-used. When a disconnect between the app and SDL® occurs, the current proxy must be disposed of and a new one created.
+
+SdlReceiver.java extends a Broadcast receiver that listens for the following Android™ OS Bluetooth intents:
+1.	BluetoothAdapter.ACTION_STATE_CHANGED
+2.	BluetoothAdapter.ACTION_ACL_CONNECTED
+3.	BluetoothAdapter.ACTION_ACL_DISCONNECTED
+
+Listening for ACTION_STATE_CHANGE functions as an extra check to stop service and dispose the SdlProxy when BT is turned off on the mobile device:
+``` java
+else if (intent.getAction().equals(BluetoothAdapter.ACTION_STATE_CHANGED)) {
+     if ((intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1) == (BluetoothAdapter.STATE_TURNING_OFF))) {
+          SDLService serviceInstance = SdlService.getInstance();
+
+          if (serviceInstance != null) {
+               Intent stopIntent = new Intent(context, SDLService.class);
+               stopIntent.putExtras(intent);
+               context.stopService(stopIntent);
+          }
+     }
+}
+```
+Listening for ACTION_ACL_CONNECTED triggers the app to start the background service and create a SdlProxy when the mobile device connects to SDL:
+
+``` java
+//  Start the SDLService on BT connection
+if  (intent.getAction().compareTo(BluetoothDevice.ACTION_ACL_CONNECTED) == 0) {
+             Smartdevicelinkaplication app = Smartdevicelinkaplication.getInstance();
+              if (app !=null ) {
+                         app.startSdlProxyService();
+               }
+    }
+```
+  Listening for ACTION_ACL_DISCONNECTED triggers the app to stop the background service and dispose the current SdlProxy when the mobile device disconnects from SDL:  
+  ```java
+  else if (intent.getAction().equals(BluetoothDevice.ACTION_ACL_DISCONNECTED)) {
+     if (bluetoothDevice.getName().contains("SDL")) {
+          SDLService serviceInstance = SDLService.getInstance();
+
+          if (serviceInstance != null) {
+               Intent stopIntent = new Intent(context, SDLService.class);
+               stopIntent.putExtras(intent);
+               context.stopService(stopIntent);
+          }
+     }
+}
+```
+Additionally, SdlReceiver.java also listens for the following OS intents:
+1.	android.media.AudioManager.ACTION_AUDIO_BECOMING_NOISY
+2.	Intent.ACTION_BOOT_COMPLETED
+
+Listening for ACTION_BOOT_COMPLETED enables the app to start the background service after the phone turns on so the app appears in the menu without having to start it on the phone.
+
+Listening for ACTION_AUDIO_BECOMING_NOISY enables a media app to stop or pause audio as quickly as possible when the phone is about to disconnect from SDL®. This intent is received much sooner than ACL_DISCONNECTED, so it helps to avoid the transfer of audio from the vehicle speaker's to the mobile device's speakers.
+
+### SdlService.java
+Bringing in IProxyListenerALM
+
+Implement IProxyListener in whichever file you want to be able to send RPCs to and from SDL®. In the HelloSmartDeviceLink example, this happens in SdlService.java:
+
+public class SdlService extends Service implements IProxyListenerALM {
+
+Import the SDLProxyAndroid.jar objects by hovering over IProxyListenerBase and clicking on the following "quick fix":
+
+•	import 'IProxyListenerALM' (com.smartdevicelink.sdl.proxy)
+Add the new unimplemented methods by hovering on SDLService and clicking on the following "quick fix":
+
+•	Add unimplemented methods
+
+Class variables used in the example:
+```java
+// variable used to increment correlation ID for every request sent to SDL
+public int autoIncCorrId = 0;
+
+// variable to contain the current state of the service
+private static SDLService instance = null;
+
+//variable to contain the current state of the main UI Activity
+private MainActivity currentUIActivity;
+
+//variable to access the BluetoothAdapter
+private BluetoothAdapter mBtAdapter;
+
+//variable to create and call functions of the SdlProxy
+private SdlProxyALM proxy = null;
+
+//variable that keeps track of whether SDL is sending driver distractions
+
+//(older versions of SDL will not send this notification)
+private boolean driverdistrationNotif = false;
+
+//variable to contain the current state of the lockscreen
+private boolean lockscreenUP = false;
+```
+
+###Creating your SDLProxy: startProxy()
+In the example implementation, to keep it straightforward, when the service is created, the proxy is started and when the proxy should be disposed of (without re-creation), the service is stopped. If there is an error creating the proxy, the service self-stops.
+
+With this in mind, the SDLProxy is created in the onStartCommand() method of the service. Before creation, it first checks that the Bluetooth adapter is available and that it is enabled. It returns START_STICKY since this mode is used when services will be explicitly started and stopped to run for arbitrary periods of time.
+```java
+public int onStartCommand(Intent intent, int flags, int startId) {
+     if (intent != null) {
+          mBtAdapter = BluetoothAdapter.getDefaultAdapter();
+
+          if (mBtAdapter != null) {
+               if (mBtAdapter.isEnabled()) {
+                    startProxy();
+               }
+          }
+     }
+
+     if (MainActivity.getInstance() != null) {
+          setCurrentActivity(MainActivity.getInstance());
+     }
+     return START_STICKY;
+}
+```
+When you create the proxy, you also specify registration parameters. These parameters include the string SDL® will use to populate the mobile apps' menu and voice command to start the app on SDL® = "Hello smartdevicelinkLink" in this example. Also, this app registers as a media app, so that Boolean field is set to "true".
+```java
+public void startProxy() {
+     if (proxy == null) {
+          try {
+               proxy = new SdlProxyALM(this, "Hello smartdevicelinkLink", true);
+          } catch (SdlException e) {
+               e.printStackTrace();
+
+               //error creating proxy, returned proxy = null
+               if (proxy == null) {
+                    stopSelf();
+               }
+          }
+     }
+}
+```
+### Disposing your SDLProxy: disposeSdlProxy()
+Disposing the proxy is completed by a simple call to proxy.dispose(). At this time, it is good practice to set the proxy variable to null in case any other methods are attempting to use it, as well as, clearing the lockscreen if it is currently up on the device.
+```java
+public void disposeSdlProxy() {
+     if (proxy != null) {
+          try {
+               proxy.dispose();
+          } catch (SdlException e) {
+               e.printStackTrace();
+          }
+
+          proxy = null;
+          clearlockscreen();
+     }
+}
+```
+#### onDestroy()
+In case the service crashes or is shutdown by the OS, within onDestroy() of the service, you should dispose the current proxy correctly and clear the lockscreen. Otherwise, SDL® will issue an error that it lost connection with the app if the connection fails without proper disconnection.
+```java
+public void onDestroy() {
+     disposeSdlProxy();
+     clearlockscreen();
+     instance = null;
+     super.onDestroy();
+}
+```
+#### onProxyClosed()
+onProxyClosed() is called whenever the proxy detects some disconnect in the connection, whether initiated by the app, by SDL®, or by the device’s Bluetooth® connection. As long as the exception does not equal Sdl_PROXY_CYCLED or BLUETOOTH_DISABLED, the proxy would be reset for the exception SDL_PROXY_DISPOSED.
+```java
+public void onProxyClosed(String info, Exception e) {
+     clearlockscreen();
+
+     if((((SDLException) e).getSdlExceptionCause() != SDLExceptionCause.SDL_PROXY_CYCLED)) {
+          if (((SDLException) e).getSdlExceptionCause() != SDLExceptionCause.BLUETOOTH_DISABLED) {
+               reset();
+          }
+     }
+}
+```
+#### reset()
+This method makes it easier to reset the proxy from another activity or method. If the current proxy is not null, call resetProxy(), otherwise call startProxy(). Regardless, the final outcome of calling this method should be a new proxy, broadcasting an app registration that can be found by SDL.
+```java
+if (proxy != null) {
+     try {
+          proxy.resetProxy();
+     } catch (SdlException e1) {
+          e1.printStackTrace();
+
+          //something goes wrong, & the proxy returns as null, stop the service.
+          //do not want a running service with a null proxy
+          if (proxy == null){
+               stopSelf();
+          }
+     }
+} else {
+     startProxy();
+}
+```
+####onOnHMIStatus()
+This is where you should control your application with SDL® various HMI Statuses. When you receive the first HMI_FULL, you should initialize your app on SDL® by subscribing to buttons, registering addcommands, sending an initial show or speak command, etc.
+
+This example checks that the lockscreen is up on HMI_FULL, BACKGROUND, and LIMITED per the driver distraction guidelines. However, if SDL® is sending the onDriverDistraction notification, the lockscreen does not have to be up when the vehicle is moving under 5 mph. Older versions of SDL® do not provide this notification, so it cannot solely be relied upon.
+
+```java
+switch(notification.getAudioStreamingState()) {
+     case AUDIBLE:
+          //play audio if applicable
+          break;
+     case NOT_AUDIBLE:
+          //pause/stop/mute audio if applicable
+          break;
+     default:
+          return;
+}
+
+switch(notification.getHmiLevel()) {
+     case HMI_FULL:
+          if (driverdistrationNotif == false) {
+               showLockScreen();
+          }
+          if(notification.getFirstRun()) {
+               //setup app on SDL
+               //send welcome message if applicable
+               try {
+                    proxy.show("this is the first", "show command", TextAlignment.CENTERED, ++autoIncCorrId);
+               } catch (SdlException e) {
+                    DebugTool.logError("Failed to send Show", e);
+               }
+
+               //send addcommands
+
+               //subscribe to buttons
+               subButtons();
+
+               if (MainActivity.getInstance() != null) {
+                    setCurrentActivity(MainActivity.getInstance());
+               } else {
+                    try {
+                         proxy.show("SdlProxy is", "Alive", TextAlignment.CENTERED, ++autoIncCorrId);
+                    } catch (SdlException e) {
+                         DebugTool.logError("Failed to send Show", e);
+                    }
+               }
+          break;
+     case HMI_LIMITED:
+          if (driverdistrationNotif == false) {
+               showLockScreen();
+          }
+          break;
+     case HMI_BACKGROUND:
+          if (driverdistrationNotif == false) {
+               showLockScreen();
+          }
+          break;
+     case HMI_NONE:
+          driverdistrationNotif = false;
+          clearlockscreen();
+          break;
+     default:
+          return;
+}
+```
+
+####showLockScreen()
+This method is used to ensure the lockscreen is up. The lockscreen activity is only launched if the main app activity is currently the top application to avoid the lockscreen popping-up as the top activity over other applications. It is up to the app developer to decide whether or not to follow this model. An alternative suggestion is to only make the lock screen the top activity when the first HMI_FULL is received.
+```java
+public void showLockScreen() {
+     //only throw up lockscreen if main activity is currently on top
+     //else, wait until onResume() to throw lockscreen so it doesn't
+     //pop-up while a user is using another app on the phone
+     if(currentUIActivity != null) {
+          if(currentUIActivity.isActivityonTop() == true) {
+               if(LockScreenActivity.getInstance() == null) {
+                    Intent i = new Intent(this, LockScreenActivity.class);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NO_USER_ACTION);
+                    startActivity(i);
+               }
+          }
+     }
+
+     lockscreenUP = true;
+}
+```
+####clearLockScreen()
+
+Shutdown the lockscreen activity:
+```java
+private void clearlockscreen() {
+     if(LockScreenActivity.getInstance() != null) {
+          LockScreenActivity.getInstance().exit();
+     }
+
+     lockscreenUP = false;
+}
+```
+###Subscribe to Buttons
+You must subscribe to buttons in order to receive notifications that one was pressed:
+```java
+public void subButtons() {
+     try {
+          proxy.subscribeButton(ButtonName.OK, autoIncCorrId++);
+          proxy.subscribeButton(ButtonName.SEEKLEFT, autoIncCorrId++);
+          proxy.subscribeButton(ButtonName.SEEKRIGHT, autoIncCorrId++);
+          proxy.subscribeButton(ButtonName.TUNEUP, autoIncCorrId++);
+          proxy.subscribeButton(ButtonName.TUNEDOWN, autoIncCorrId++);
+          proxy.subscribeButton(ButtonName.PRESET_1, autoIncCorrId++);
+          ...etc...
+     } catch (Sdl
+     Exception e) {
+     }
 }
 ```
