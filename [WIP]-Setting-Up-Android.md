@@ -129,7 +129,7 @@ SdlReceiver.java extends a Broadcast receiver that listens for the following And
 3.	BluetoothAdapter.ACTION_ACL_DISCONNECTED
 
 Listening for ACTION_STATE_CHANGE functions as an extra check to stop service and dispose the SdlProxy when BT is turned off on the mobile device:
-``` java
+```java
 else if (intent.getAction().equals(BluetoothAdapter.ACTION_STATE_CHANGED)) {
      if ((intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1) == (BluetoothAdapter.STATE_TURNING_OFF))) {
           SDLService serviceInstance = SdlService.getInstance();
@@ -175,7 +175,7 @@ Listening for ACTION_BOOT_COMPLETED enables the app to start the background serv
 
 Listening for ACTION_AUDIO_BECOMING_NOISY enables a media app to stop or pause audio as quickly as possible when the phone is about to disconnect from SDL®. This intent is received much sooner than ACL_DISCONNECTED, so it helps to avoid the transfer of audio from the vehicle speaker's to the mobile device's speakers.
 
-### SdlService.java
+###SdlService.java
 Bringing in IProxyListenerALM
 
 Implement IProxyListener in whichever file you want to be able to send RPCs to and from SDL®. In the HelloSmartDeviceLink example, this happens in SdlService.java:
@@ -184,7 +184,7 @@ public class SdlService extends Service implements IProxyListenerALM {
 
 Import the SDLProxyAndroid.jar objects by hovering over IProxyListenerBase and clicking on the following "quick fix":
 
-•	import 'IProxyListenerALM' (com.smartdevicelink.sdl.proxy)
+•	import "IProxyListenerALM" (com.smartdevicelink.sdl.proxy)
 Add the new unimplemented methods by hovering on SDLService and clicking on the following "quick fix":
 
 •	Add unimplemented methods
@@ -329,6 +329,7 @@ switch(notification.getAudioStreamingState()) {
           return;
 }
 
+
 switch(notification.getHmiLevel()) {
      case HMI_FULL:
           if (driverdistrationNotif == false) {
@@ -342,9 +343,7 @@ switch(notification.getHmiLevel()) {
                } catch (SdlException e) {
                     DebugTool.logError("Failed to send Show", e);
                }
-
-               //send addcommands
-
+               //send addcommand
                //subscribe to buttons
                subButtons();
 
@@ -369,8 +368,9 @@ switch(notification.getHmiLevel()) {
           }
           break;
      case HMI_NONE:
-          driverdistrationNotif = false;
-          clearlockscreen();
+          if (driverdistrationNotif == false) {
+            clearlockscreen();
+          }
           break;
      default:
           return;
@@ -378,7 +378,7 @@ switch(notification.getHmiLevel()) {
 ```
 
 ####showLockScreen()
-This method is used to ensure the lockscreen is up. The lockscreen activity is only launched if the main app activity is currently the top application to avoid the lockscreen popping-up as the top activity over other applications. It is up to the app developer to decide whether or not to follow this model. An alternative suggestion is to only make the lock screen the top activity when the first HMI_FULL is received.
+This method is used to ensure the lockscreen is up. The lockscreen activity is only launched if the main app activity is currently the top application to avoid the lockscreen popping-up as the top activity over other applications. It is up to the app developer to decide whether or not to follow this model. An alternative suggestion is to only make the lock screen the top activity when the first HMI_FULL is received
 ```java
 public void showLockScreen() {
      //only throw up lockscreen if main activity is currently on top
@@ -427,3 +427,68 @@ public void subButtons() {
      }
 }
 ```
+###onOnDriverDistraction
+This notification is not available in older versions of SDL®, so it cannot be solely relied upon. However, if an app desires to clear the lockscreen when the vehicle is moving under 5 mph (such as when parked), it can respond to this notification.
+```java
+public void onOnDriverDistraction(OnDriverDistraction notification) {
+     driverdistrationNotif = true;
+
+     if (notification.getState() == DriverDistractionState.DD_OFF) {
+          Log.i(TAG,"clear lock, DD_OFF");
+          clearlockscreen();
+     } else {
+          Log.i(TAG,"show lockscreen, DD_ON");
+          showLockScreen();
+     }
+}
+```
+###onBind()
+Finally, since this service is not bound to any activity, return null in the required onBind() method.
+```java
+@Override
+public IBinder onBind(Intent intent) {
+     return null;
+}
+```
+###LockScreenActivity.java
+If you include button such as "Reset SDL® Connection" or "Disconnect," this file offers an example.
+
+When the button is pressed, you should revert back to the main activity, reset the SDLProxy, and exit the lockscreen activity to clear it.
+
+The example sends an Intent to start the Main activity:
+```java
+if(MainActivity.getInstance() == null) {
+     Intent i = new Intent(getBaseContext(), MainActivity.class);
+     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+     getApplication().startActivity(i);
+}
+
+Then it requests a proxy reset:
+
+SDLService serviceInstance = SDLService.getInstance();
+if (serviceInstance != null) {
+     SdlProxyALM proxyInstance = serviceInstance.getProxy();
+     if(proxyInstance != null) {
+          serviceInstance.reset();
+     } else {
+          serviceInstance.startProxy();
+     }
+}
+```
+####Building your Application
+
+You will need to launch your application through Eclipse by selecting Run > Debug > Android™ Application.
+
+Once the application is running on the device, you will want to launch the application on SDL®.
+
+####Bluetooth Connection Updates for Android
+Your application is expected to detect a Bluetooth connection to SDL®, and it should start/stop the smartdevicelink service on Bluetooth connection/disconnection. The following updates should be used to ensure proper connection/disconnection with the SDL service on Bluetooth.
+###Bluetooth Device Connected
+To ensure your Bluetooth device is connected, first a broadcast receiver needs to check and see if the service/proxy is null or (if not null) not connected to anything. Only then should your application start the service/proxy. This is because you can still receive ACL_CONNECT intents from other devices while you are connected to SDL®. A delayed runnable has been added that runs several minutes after the service is started. This checks if the proxy has actually connected to anything. If not, it disposes of the proxy and stops the service.
+###Bluetooth Device Disconnected
+To ensure your Bluetooth device is disconnected, a delayed runnable runs after a second or two. The runnable will check to see first, if the proxy is null, and (if not null). Second, to see if proxy.getIsConnected() is False. If either of those is true, then the SDL® connection has been disconnected and the proxy should be disposed of and the service stopped. Again, this is to make sure that a particular ACL_DISCONNECT is actually for the SDL® connection
+###Handler for OnProxyClosed event
+When using a Handler for OnProxyClosed event the app only needs to reset any app specific state variables you may have. This is because the Android SDK will automatically recycle the proxy for you on appropriate disconnects, and the broadcast receiver will handle stopping/starting the service and the proxy when Bluetooth is disabled.
+
+
+This is a special temporary case to avoid a bug in the proxy. It will be fixed in a future version. There is a race condition issue in the current version of the smartdevicelink SDK for Android that can occur if the application attempts to shut down the SDL service on Bluetooth disconnect. The smartdevicelink proxy will also attempt to recycle the connection at the same time. As a temporary solution, when an application detects a Bluetooth disconnect it waits five seconds before trying to shut down the smartdevicelink service. After the five seconds it double checks to make sure the Bluetooth connection has not been reestablished during that delay time. This is to avoid shutting everything down in case of a brief disconnection. 
