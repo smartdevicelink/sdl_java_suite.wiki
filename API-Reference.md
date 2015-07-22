@@ -83,6 +83,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 </table>
 
 ###Response###
+
 Indicates that the corresponding request has failed or succeeded, if the response returns with a SUCCESS result code, this means a command was added to the Command Menu successfully.
 
 Non-default Result Codes:
