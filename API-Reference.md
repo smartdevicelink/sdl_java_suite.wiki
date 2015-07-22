@@ -40,7 +40,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ##Request##
 
-<p><b>Parameter List</b>
+<b>Parameter List</b>
 <table border="1" rules="all">
  <tr>
    <th>Param Name</th>
