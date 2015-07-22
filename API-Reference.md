@@ -64,7 +64,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
               <td>Y</td>
    <td></td>
    <td>SmartDeviceLink 1.0</td>
- <tr/>
+ </tr>
  <tr>
    <td>vrCommands</td>
    <td>String</td>
