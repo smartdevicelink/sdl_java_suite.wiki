@@ -57,6 +57,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
               <td>Y</td>
    <td> minvalue:0<br>maxvalue:2000000000</td>
    <td>SmartDeviceLink 1.0</td>
+ </tr>
  <tr>
    <td>menuParams</td>
    <td>ButtonName</td>
@@ -72,6 +73,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
               <td>N</td>
    <td>minsize:1<br> maxsize:100</td>
    <td>SmartDeviceLink 1.0</td>
+ </tr>
  <tr>
    <td>cmdIcon</td>
    <td>Image</td>
