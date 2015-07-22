@@ -236,7 +236,7 @@ _sdlProxy.sendRPCRequest(req);
 ```
 ###DeleteCommand###
 
-Removes a command from the Command Menu (See the Programming Guide for an explanation of Command Menu).
+Removes a command from the Command Menu
 
 For a discussion of conflict with user-initiated interaction, see AddCommand.
 ###HMI Status Requirements###
@@ -263,3 +263,425 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
      <td>SmartDeviceLink 1.0</td>
    </tr>
 </table>
+
+###Response###
+Indicates that the corresponding request either failed or succeeded. If the response returns with a SUCCESS result code, this means a command was removed from the Command Menu successfully.
+Non-default Result Codes:
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED
+	- INVALID_ID
+	- IN_USE
+###Related Operations###
+- AddCommand
+- AddSubMenu
+- DeleteSubMenu
+###Example Function Call###
+```java
+DeleteCommand req;
+req = RPCRequestFactory.buildDeleteCommand(commandID, autoIncCorrID++);
+_sdlProxy.sendRPCRequest(req);
+```
+###Alert###
+
+Provides information to the user using either TTS, the Display or both and can include a system-generated alert tone.
+
+  - The displayed portion of the Alert, if any, will persist until the specified timeout has elapsed, or the Alert is preempted.
+  - An Alert will preempt (abort) any smartdevicelink Operation that is in-progress, except an already-in-progress Alert.
+  - An Alert cannot be preempted by any smartdevicelink Operation.
+  - An Alert can be preempted by a user action (button push).
+  - An Alert will fail if it is issued while another Alert is in progress. Assuming it's coming from the same app, the current Alert gets ABORTED and the new Alert will get displayed/audible.
+ - Although each Alert parameter is optional, in fact each Alert request must supply at least one of the following **parameters:**
+ - alertText1
+- alertText2
+- alertText3
+-	ttsChunks
+
+###HMI Status Requirements###
+
+HMILevel needs to be FULL or LIMITED.
+
+If the app has been granted function group Notification the HMILevel can also be BACKGROUND
+###Request###
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+ 			<th>Type</th>
+ 			<th>Description</th>
+                 <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+ 		</tr>
+ 		<tr>
+  			<td>alertText1</td>
+  			<td>String</td>
+ 			<td>Text to be displayed in the first field of the display during the Alert. </td>
+                  <td>N</td>
+ 			<td>•	Length is limited to what is indicated in RegisterAppInterface response. • If omitted, top display line will be cleared. Text is always centered</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+ 		<tr>
+  			<td>alertText2</td>
+  			<td>String</td>
+  			<td>Text to be displayed in the second field of the display during the Alert. </td>
+                  <td>N</td>
+  			<td>•	Only permitted if HMI supports a second display line.•<br>	Length is limited to what is indicated in RegisterAppInterface response. •<br>	If omitted, second display line will be cleared.  </td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>alertText3</td>
+  			<td>String</td>
+  			<td>Text to be displayed in the third field of the display during the Alert.</td>
+                  <td>N</td>
+  			<td>Array must have a least one element. </td>
+  			<td>SmartDeviceLink 1.0</td>
+		</tr>
+  		<tr>
+  			<td>ttsChunks</td>
+  			<td>TTSChunk[]</td>
+  			<td>Array of type TTSChunk which, taken together, specify what is to be spoken to the user.</td>
+                  <td>N</td>
+  			<td>Array must have a least one element. </td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>duration</td>
+  			<td>Int32</td>
+  			<td>The duration of the displayed portion of the alert, in milliseconds.<br> After this amount of time has passed, the display fields<br> alertText1 and alertText2 will revert to what was displayed in those fields before the alert began.</td>
+                  <td>N</td>
+  			<td>Min Value: 3000 <br> Max Value: 10000<br>•	If omitted, the default is 5000 milliseconds</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>playTone</td>
+  			<td>Boolean</td>
+  			<td>Specifies whether the alert tone should be played before the TTS (if any) is spoken.</td>
+                  <td>N</td>
+  			<td>If omitted, default is true.</td>
+ 			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>softButtons</td>
+  			<td>SoftButton[]</td>
+  			<td>Specifies the softbuttons, the apps wants to use in this alert.</td>
+                  <td></td>
+  			<td>If omitted on supported displays, the alert will not have any SoftButton.<br> ArrayMin: 0<br> ArrayMax: 4</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>progressIndicator</td>
+  			<td>Boolean</td>
+  			<td>If supported on the given platform, the alert GUI will include some sort of animation indicating that loading of a feature is progressing.  e.g. a spinning wheel or hourglass, etc.</td>
+                  <td>N</td>
+  			<td></td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+   </table>
+
+  ### Response###
+
+If a resultCode of "SUCCESS" is returned, the request was accepted by SDL. By the time the corresponding response is received, the Alert will have completed.
+
+###Non-default Result Codes:###
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR  
+	- REJECTED
+	- ABORTED
+	- DISALLOWED
+	- USER_DISALLOWED
+	- UNSUPPORTED_RESOURCE
+
+
+   <table border="1" rules="all">
+    		<tr>
+    			<th>Name</th>
+    			<th>Type</th>
+    			<th>Description</th>
+                    <th> Req.</th>
+    			<th>Notes</th>
+    			<th>Version Available</th>
+    		</tr>
+   		<tr>
+   			<td>tryAgainTime</td>
+    			<td> Integer</td>
+    			<td>Amount of time (in seconds) that an app must wait before resending an alert.</td>
+                    <td>N</td>
+   			<td> If provided, another system event or overlay currently has a higher priority than this alert. An app must not send an alert without waiting at least the amount of time dictated.</td>
+    			<td>smartdevicelink 1.0</td>
+    		<tr>  
+    </table>
+
+###Related Operations###
+Show
+
+Speak
+
+###Example Function Call###
+```java
+Alert req;
+req = RPCRequestFactory.buildAlert(ttsText, _mainInstance.logTag, alertText2, playTone, duration, autoIncCorrID++);
+_sdlProxy.sendRPCRequest(req);
+```
+###CreateInteractionChoiceSet###
+
+Creates a Choice Set which can be used in subsequent PerformInteraction Operations.
+
+A Choice Set is a list of commands (menu or voice) that can be used in certain operations to gain input from the user. Multiple Choices with the same id can be added to SDL from one application.
+
+###HMI Status Requirements###
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
+ <table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+               <th>Notes</th>
+  			<th>Version</th>
+  		</tr>
+  		<tr>
+  			<td>interactionChoiceSetID</td>
+  			<td>Integer</td>
+  			<td>A unique ID that identifies the Choice Set</td>
+                  <td>Y</td>
+                  <td>Min Value: 0<br>Max Value: 2000000000</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+			<td>choiceSet</td>
+ 			<td>Choice[]</td>
+  			<td>Array of one or more elements.</td>
+                  <td>Y</td>
+                  <td>Min Value: 1<br>Max Value: 100</td>
+  			<td>SmartDeviceLink 1.0 </td>
+  		</tr>
+   </table>
+
+   <b>Note:</b><br>Second Utterance issue with CreateInteractionChoiceSet RPC. <br> Before a perform interaction
+  is sent you MUST wait for the success from the CreateInteractionChoiceSet RPC.<br>
+     If you do not wait the system may not recognize the first utterance from the user.
+     </p>
+    <b>Response</b><br>
+    <p>
+    Indicates that the corresponding request either failed or succeeded. If the response returns with a SUCCESS result code, this means the Choice Set was created.
+     <p>
+     <b>Non-default Result Codes:</b><br>
+
+       - SUCCESS
+    - INVALID_DATA
+    - OUT_OF_MEMORY
+    - TOO_MANY_PENDING_REQUESTS
+    - APPLICATION_NOT_REGISTERED
+    - GENERIC_ERROR
+    - REJECTED
+    - INVALID_ID
+    - DUPLICATE_NAME
+    - UNSUPPORTED_RESOURCE
+
+###Related Operations###
+DeleteInteractionChoiceSet
+PerformInteraction
+###Example Function Call###
+
+```java
+RPCMessage req;
+req = RPCRequestFactory.buildCreateInteractionChoiceSet(_choiceSet, choiceSetID, autoIncCorrID++);
+_sdlProxy.sendRPCRequest(req);
+```
+###DeleteInteractionChoiceSet###
+Deletes an existing Choice Set identified by the parameter interactionChoiceSetID. If the specified interactionChoiceSetID is currently in use by an active PerformInteraction, this call to delete the Choice Set will fail returning an IN_USE resultCode.
+###HMI Status Requirements###
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                 <th>Reg.</th>              <th>Notes</th>
+ 			<th>Version</th>
+  		</tr>
+  		<tr>
+  			<td>interactionChoiceSetID</td>
+  			<td>Integer</td>
+ 			<td> A unique ID that identifies the Choice Set (specified in a previous call to CreateInteractionChoiceSet)</td>
+                  <td>Y</td>
+                  <td>Min Value: 0 <br>Max Value: 2000000000</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+   </table>
+
+ ####Response###
+
+ If a resultCode of "SUCCESS" is returned, the requested choice set has been created and can now be referenced by the application using the value of interactionChoiceSetID provided by the application.
+
+ ####Non-default Result Codes:####
+
+    - SUCCESS
+    - INVALID_DATA
+    - OUT_OF_MEMORY
+    - TOO_MANY_PENDING_REQUESTS
+    - APPLICATION_NOT_REGISTERED
+    - GENERIC_ERROR
+    - REJECTED
+    - INVALID_ID
+    - IN_USE  
+
+###Related Operations###
+CreateInteractionChoiceSet
+
+PerformInteraction
+
+###Example Function Call###
+```java
+RPCMessage req;
+req = RPCRequestFactory.buildDeleteInteractionChoiceSet(choiceSetID, autoIncCorrID++);
+	_sdlProxy.sendRPCRequest(req);
+```
+####RegisterAppInterface####
+Registers the application's interface with SDL, declaring properties of the registration, including the messaging interface version, the app name, etc. The mobile application must establish its interface registration with SDL before any other interaction with SDL can take place. The registration lasts until it is terminated either by the application calling the UnregisterAppInterface method, or by SDL sending an OnAppInterfaceUnregistered notification, or by loss of the underlying transport connection, or closing of the underlying message transmission protocol RPC session.
+
+Until the application receives its first OnHMIStatus Notification, its HMI Status is assumed to be: HMILevel=NONE, AudioStreamingState=NOT_AUDIBLE, SystemContext=MAIN.
+
+All SDL resources which the application creates or uses (e.g. Choice Sets, Command Menu, etc.) are associated with the application's interface registration. Therefore, when the interface registration ends, the SDL resources associated with the application are disposed of. As a result, even though the application itself may continue to run on its host platform (e.g. mobile device) after the interface registration terminates, the application will not be able to use the SDL HMI without first establishing a new interface registration and re-creating its required SDL resources. That is, SDL resources created by (or on behalf of) an application do not persist beyond the life span of the interface registration.
+
+Resources and settings whose lifespan is tied to the duration of an application's interface registration:
+- 	Choice Sets
+- Command Menus (built by successive calls to AddCommand)
+-	Media clock timer display value
+- Media track display value
+- Button subscriptions
+
+The autoActivateID is used to grant an application the HMILevel and AudioStreamingState it had when it last disconnected.
+
+**Note:** The autoActivateID parameter, and associated behavior, is currently ignored by SDL.
+
+When first calling this method (i.e. first time within life cycle of mobile app), an autoActivateID should not be included. After successfully registering an interface, an autoActivateID is returned to the mobile application for it to use in subsequent connections. If the connection between SDL and the mobile application is lost, such as the vehicle is turned off while the application is running, the autoActivateID can then be passed in another call to RegisterAppInterface to re-acquire HMILevel=FULL.
+
+If the application intends to stream audio it is important to indicate so via the isMediaApp parameter. When set to true, audio will reliably stream without any configuration required by the user. When not set, audio may stream, depending on what the user might have manually configured as a media source on SDL®.
+
+There is no time limit for how long the autoActivateID is "valid" (i.e. would confer focus and opt-in)
+
+###HMI Status Requirements###
+
+HMILevel is not defined before registering.
+
+###Request####
+<table border="1" rules="all">
+		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+			<th>Version</th>
+  		</tr>
+  		<tr>
+  			<td>MsgVersion</td>
+  			<td>MsgVersion</td>
+  			<td>Declares what version of the SDL interface the application expects to use with SDL</td>
+                  <td>Y</td>
+                  <td>To be compatible, app msg major version number must be less than or equal to SDL major version number. <br>If msg versions are incompatible, app has 20 seconds to attempt successful RegisterAppInterface (w.r.t. msg version) on underlying protocol session, else will be terminated. <br>Major version number is a compatibility declaration. Minor version number indicates minor functional variations (e.g. features, capabilities, bug fixes) when sent from SDL to app (in RegisterAppInterface response).<br> However, the minor version number sent from the app to SDL (in RegisterAppInterface request) is ignored by SDL.</td>
+  			<td>SmartDeviceLink 1.0 </td>
+  		</tr>
+  		<tr>
+  			<td>appName</td>
+  			<td>String</td>
+  			<td>The mobile application's name. This name is displayed in the SDL Mobile Applications menu. It also serves as the unique identifier of the application for SDL .</td>
+                  <td>Y</td>
+                  <td>- Must be 1-100 characters in length.<br>- Must consist of following characters: <br>- May not be the same (by case insensitive comparison) as the name or any synonym of any currently-registered application. </td>
+  			<td>SmartDeviceLink 1.0 </td>
+  		</tr>
+  		<tr>
+ 			<td>ttsName</td>
+      			<td>TTSChunk</td>
+  			<td>TTS string for VR recognition of the mobile application name. Meant to overcome any failing on speech engine in properly pronouncing / understanding app name.</td>
+                  <td>N</td>
+                 <td>- Size must be 1-100<br>- Needs to be unique over all applications<br>- May not be empty.<br>- May not start with a new line character.</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>ngnMediaScreenAppName</td>
+ 			<td>String</td>
+			<td>Provides an abbreviated version of the app name (if necessary) that will be displayed on the NGN media screen.</td>
+                  <td>N</td>
+                                  <td>- Must be 1-5 characters<br>- If not provided, value will be derived from appName truncated to 5 characters.</td>
+  			<td>SmartDeviceLink 1.0 </td>
+  		</tr>
+  		<tr>
+  			<td>vrSynonyms</td>
+  			<td>String</td>
+  			<td>An array of 1-100 elements, each element containing a voice-recognition synonym by which this app can be called when being addressed in the mobile applications menu.</td>
+                  <td>N</td>
+                  <td>- Each vr synonym is limited to 40 characters, and there can be 1-100 synonyms in array-<br> May not be the same (by case insensitive comparison) as the name or any synonym of any currently-registered application.</td>
+  			<td>SmartDeviceLink 1.0 </td>
+ 		</tr>
+  		<tr>
+  			<td>isMediaApplication</td>
+  			<td>Boolean</td>
+			<td>Indicates that the application will be streaming audio to SDL (via A2DP) that is audible outside of the BT media source.</td>
+                  <td>Y</td>
+                 <td></td>
+  			<td>SmartDeviceLink 1.0 </td>
+  		</tr>
+  		<tr>
+			<td>languageDesired</td>
+  			<td>Language</td>
+  			<td>An enumeration indicating what language the application intends to use for user interaction (Display, TTS and VR).</td>
+                  <td>Y</td>
+                  <td>- If the language indicated does not match the active language on SDL, the interface registration will be rejected.<br>- If the user changes the SDL language while this interface registration is active, the interface registration will be terminated. </td>
+  			<td>SmartDeviceLink 1.0</td>
+ 		</tr>
+ 		<tr>
+  			<td>hmiDisplayLanguageDesired</td>
+  			<td>Language</td>
+			<td>An enumeration indicating what language the application intends to use for user interaction ( Display).</td>
+                  <td>Y</td>                <td></td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>appHMIType</td>
+  			<td>AppHMIType</td>
+  			<td>List of all applicable app types stating which classifications to be given to the app.e.g. for platforms , like GEN2, this will determine which "corner(s)" the app can populate</td>
+                  <td>N</td>
+                  <td>Array Minsize: 1<br>Array Maxsize: 100</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>hashID</td>
+  			<td>String</td>
+  			<td>ID used to uniquely identify current state of all app data that can persist through connection cycles (e.g. ignition cycles).<br>This registered data (commands, submenus, choice sets, etc.) can be reestablished without needing to explicitly reregister each piece.<br>If omitted, then the previous state of an app's commands, etc. will not be restored.<br>When sending hashID, all RegisterAppInterface parameters should still be provided (e.g. ttsName, etc.). </td>
+                 <td>N</td>
+                  <td>maxlength:100</td>
+			<td>SmartDeviceLink 2.3.1 </td>
+ 		</tr>
+  		<tr>
+  			<td>deviceInfo</td>
+ 			<td>DeviceInfo</td>
+  			<td>Various information about connecting device.</td>
+                 <td>N</td>
+                  <td></td>
+  			<td>SmartDeviceLink 2.3.1 </td>
+  		</tr>
+  		<tr>
+ 			<td>appID</td>
+  			<td>String</td>
+  			<td>ID used to validate app with policy table entries</td>
+                  <td>Y</td>
+                 <td>Maxlength: 100</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+   </table>
