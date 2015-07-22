@@ -118,7 +118,7 @@ For a discussion of conflict with user-initiated interaction, see AddCommand.
 ###HMI Status Requirements###
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 ###Request###
-<p><b>Parameter List</b>
+<b>Parameter List</b>
 <table border="1" rules="all">
    <tr>
      <th>Param Name</th>
@@ -192,7 +192,7 @@ When an app deletes a submenu that has child commands, those child commands are 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Request###
-<p><b>Parameter List</b>
+<b>Parameter List</b>
 <table border="1" rules="all">
    <tr>
      <th>Name</th>
@@ -247,7 +247,7 @@ For a discussion of conflict with user-initiated interaction, see AddCommand.
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Request###
-<p><b>Parameter List</b>
+<b>Parameter List</b>
 <table border="1" rules="all">
    <tr>
      <th>Name</th>
@@ -478,7 +478,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
     <b>Response</b><br>
     <p>
     Indicates that the corresponding request either failed or succeeded. If the response returns with a SUCCESS result code, this means the Choice Set was created.
-     <p>
+    </p>
      <b>Non-default Result Codes:</b><br>
 
        - SUCCESS
