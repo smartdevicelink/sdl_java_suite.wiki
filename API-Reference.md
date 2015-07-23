@@ -213,8 +213,6 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 </table>
 
 ###Response###
-
-
 Non-default Result Codes:
     - SUCCESS
     - INVALID_DATA
