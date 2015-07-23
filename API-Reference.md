@@ -213,22 +213,20 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 </table>
 
 ###Response###
-
 ###Non-default Result Codes:###
-- SUCCESS
-- INVALID_DATA
-- OUT_OF_MEMORY
-- TOO_MANY_PENDING_REQUESTS
-- APPLICATION_NOT_REGISTERED
-- GENERIC_ERROR
-- REJECTED
-- INVALID_ID
-- IN_USE
+* SUCCESS
+* INVALID_DATA
+* OUT_OF_MEMORY
+* TOO_MANY_PENDING_REQUESTS
+* APPLICATION_NOT_REGISTERED
+* GENERIC_ERROR
+* REJECTED
+* INVALID_ID
+* IN_USE
 ###Related Operations###
-
-- AddCommand
-- AddSubMenu
-- DeleteCommand
+* AddCommand
+* AddSubMenu
+* DeleteCommand
 ###Example Function Call###
 
 ```java
