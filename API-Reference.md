@@ -353,7 +353,7 @@ If the app has been granted function group Notification the HMILevel can also be
   		</tr>
   		<tr>
   			<td>duration</td>
-  			<td>Int32</td>
+  			<td>Integer</td>
   			<td>The duration of the displayed portion of the alert, in milliseconds.<br> After this amount of time has passed, the display fields<br> alertText1 and alertText2 will revert to what was displayed in those fields before the alert began.</td>
                   <td>N</td>
   			<td>Min Value: 3000 <br> Max Value: 10000<br>•	If omitted, the default is 5000 milliseconds</td>
@@ -385,10 +385,9 @@ If the app has been granted function group Notification the HMILevel can also be
   		</tr>
    </table>
 
-  ### Response###
+### Response###
 
 If a resultCode of "SUCCESS" is returned, the request was accepted by SDL. By the time the corresponding response is received, the Alert will have completed.
-
 ###Non-default Result Codes:###
 	- SUCCESS
 	- INVALID_DATA
@@ -419,7 +418,7 @@ If a resultCode of "SUCCESS" is returned, the request was accepted by SDL. By th
                     <td>N</td>
    			<td> If provided, another system event or overlay currently has a higher priority than this alert. An app must not send an alert without waiting at least the amount of time dictated.</td>
     			<td>smartdevicelink 1.0</td>
-    		<tr>  
+    		</tr>  
     </table>
 
 ###Related Operations###
@@ -481,7 +480,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
     </p>
      <b>Non-default Result Codes:</b><br>
 
-       - SUCCESS
+    - SUCCESS
     - INVALID_DATA
     - OUT_OF_MEMORY
     - TOO_MANY_PENDING_REQUESTS
@@ -514,7 +513,8 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   			<th>Name</th>
   			<th>Type</th>
   			<th>Description</th>
-                 <th>Reg.</th>              <th>Notes</th>
+                 <th>Reg.</th>
+                  <th>Notes</th>
  			<th>Version</th>
   		</tr>
   		<tr>
@@ -527,11 +527,11 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
- ####Response###
+####Response###
 
  If a resultCode of "SUCCESS" is returned, the requested choice set has been created and can now be referenced by the application using the value of interactionChoiceSetID provided by the application.
 
- ####Non-default Result Codes:####
+####Non-default Result Codes:####
 
     - SUCCESS
     - INVALID_DATA
@@ -652,13 +652,14 @@ HMILevel is not defined before registering.
   			<td>hmiDisplayLanguageDesired</td>
   			<td>Language</td>
 			<td>An enumeration indicating what language the application intends to use for user interaction ( Display).</td>
-                  <td>Y</td>                <td></td>
+                  <td>Y</td>
+                  <td></td>
   			<td>SmartDeviceLink 2.0 </td>
   		</tr>
   		<tr>
   			<td>appHMIType</td>
   			<td>AppHMIType</td>
-  			<td>List of all applicable app types stating which classifications to be given to the app.e.g. for platforms , like GEN2, this will determine which "corner(s)" the app can populate</td>
+  			<td>List of all applicable app types stating which classifications to be given to the app.e.g. for platforms this will determine which "corner(s)" the app can populate</td>
                   <td>N</td>
                   <td>Array Minsize: 1<br>Array Maxsize: 100</td>
   			<td>SmartDeviceLink 2.0 </td>
@@ -688,3 +689,347 @@ HMILevel is not defined before registering.
   			<td>SmartDeviceLink 2.0 </td>
   		</tr>
    </table>
+
+###Response###
+The response message contains essential information about the SDL system that the request was sent to. This information can be used by an application to alter functionality depending on which type of SDL system it is running on. For instance, an application can use the displayCapabilities parameter to see whether the SDL HMI offers a touch screen, a two-line display, or a one-line display.
+
+The application could then use that information to make sure that the text written to the screen is readable for the given platform. If a resultCode other than SUCCESS is received, the application will have to send one or more RegisterAppInterface Requests until one has a result code of SUCCESS; otherwise, the application is not permitted to send any other Requests.
+
+###Non-default Result Codes:###
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- GENERIC_ERROR
+	- DUPLICATE_NAME
+	- TOO_MANY_APPLICATIONS
+	- APPLICATION_REGISTERED_ALREADY
+	- UNSUPPORTED_VERSION
+	- WRONG_LANGUAGE
+	- DISALLOWED
+###Related Operations###
+UnregisterAppInterface
+
+OnAppInterfaceUnregistered
+###Example Function Call###
+```java
+
+RegisterAppInterface req;
+req = RPCRequestFactory.buildRegisterAppInterface(_mainInstance.logTag, false, null);
+	_sdlProxy.sendRPCRequest(req);
+  ```
+###UnregisterAppInterface###
+Terminates an application's interface registration. This causes SDL to dispose of all resources associated with the application's interface registration (e.g. Command Menu items, Choice Sets, button subscriptions, etc.).
+
+After the UnregisterAppInterface operation is performed, no other operations can be performed until a new app interface registration is established by calling RegisterAppInterface.
+
+This operation will fail if no interface registration is currently in effect (i.e. no RegisterAppInterface operation was performed prior to this call).
+
+###HMI Status Requirements###
+
+HMILevel can be FULL, LIMITED, BACKGROUND or NONE.
+###Request###
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th>SmartDeviceLink Version</th>
+  		</tr>
+  		<tr>
+  			<td>gps</td>
+  			<td>Boolean</td>
+  			<td>GPS data. See GPSData for details</td>
+                  <td>N</td>
+                 <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+ 		<tr>
+  			<td>speed</td>
+ 		<td>Boolean</td>
+  			<td>The vehicle speed in kilometers per hour</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+ 			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>rpm</td>
+  			<td>Boolean</td>
+  			<td>The number of revolutions per minute of the engine</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel</td>
+  			<td>Boolean</td>
+  			<td>The fuel level in the tank (percentage)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel_State</td>
+  			<td>Boolean</td>
+  			<td>The fuel level state</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>instantFuelConsumption</td>
+  			<td>Boolean</td>
+  			<td>The instantaneous fuel consumption in microlitres</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>externalTemperature</td>
+  			<td>Boolean</td>
+  			<td>The external temperature in degrees celsius</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>prndl</td>
+  			<td>Boolean</td>
+  			<td>Currently selected gear.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>tirePressure</td>
+  			<td>Boolean</td>
+  			<td>Tire pressure status</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>odometer</td>
+  			<td>Boolean</td>
+  			<td>Odometer in km</td>
+                 <td>N</td>
+                  <td>Max Length: 500</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+ 			<td>beltStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the seat belts</td>
+                  <td>N</td>
+                 <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>bodyInformation</td>
+  			<td>Boolean</td>
+  			<td>The body information including ignition status and internal temp</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>deviceStatus</td>
+  			<td>Boolean</td>
+  			<td>The device status including signal and battery strength</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+ 			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>driverBraking</td>
+  			<td>Boolean</td>
+  			<td>The status of the brake pedal</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>wiperStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the wipers</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>headLampStatus</td>
+  			<td>Boolean</td>
+  			<td>Status of the head lamps</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>engineTorque</td>
+  			<td>Boolean</td>
+  			<td>Torque value for engine (in Nm) on non-diesel variants</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>accPedalPosition</td>
+  			<td>Boolean</td>
+  			<td>Accelerator pedal position (percentage depressed)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>steeringWheelAngle</td>
+  			<td>Boolean</td>
+  			<td>Current angle of the steering wheel (in deg)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>eCallInfo</td>
+  			<td>Boolean</td>
+  			<td>Emergency Call notification and confirmation data.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>airbagStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the air bags.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>emergencyEvent</td>
+  			<td>Boolean</td>
+  			<td>Information related to an emergency event (and if it occurred).</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>clusterModeStatus</td>
+  			<td>Boolean</td>
+  			<td>The status modes of the instrument panel cluster.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>myKey</td>
+  			<td>Boolean</td>
+  			<td>Information related to the MyKey feature.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  </table>
+
+###Response###
+Once this response is received, no other Operations will be accepted by SDL and no Notifications will be sent by SDL.
+
+####Non-default Result Codes:####
+
+    - SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+
+
+###Related Operations###
+
+RegisterAppInterface
+
+OnAppInterfaceUnregistered
+
+###Example Function Call###
+```java
+RPCMessage req;
+	req = RPCRequestFactory.buildUnregisterAppInterface(autoIncCorrID++);
+	_sdlProxy.sendRPCRequest(req);
+```
+###Speak###
+Speaks a phrase over the vehicle’s audio system using SDL's TTS (text-to-speech) engine. The provided text to be spoken can be simply a text phrase, or it can consist of phoneme specifications to direct SDL's TTS engine to speak a "speech-sculpted" phrase.
+
+Receipt of the Response indicates the completion of the Speak operation, regardless of how the Speak operation may have completed (i.e. successfully, interrupted, terminated, etc.).
+
+Requesting a new Speak operation while the application has another Speak operation already in progress (i.e. no corresponding Response for that in-progress Speak operation has been received yet) will terminate the in-progress Speak operation (causing its corresponding Response to be sent by SDL) and begin the requested Speak operation.
+
+Requesting a new Speak operation while the application has an Alert operation already in progress (i.e. no corresponding Response for that in-progress Alert operation has been received yet) will result in the Alert operation being canceled (indicated in the Response to the Request).
+
+Requesting a new Alert operation while the application has a Speak operation already in progress (i.e. no corresponding Response for that in-progress Speak operation has been received yet) will terminate the in-progress Speak operation (causing its corresponding Response to be sent by SDL) and begin the requested Alert operation.
+
+Requesting a new Speak operation while the application has a PerformInteraction operation already in progress (i.e. no corresponding Response for that in-progress PerformInteraction operation has been received yet) will result in the Speak operation request being rejected (indicated in the Response to the Request).
+
+Requesting a PerformInteraction operation while the application has a Speak operation already in progress (i.e. no corresponding Response for that in-progress Speak operation has been received yet) will terminate the in-progress Speak operation (causing its corresponding Response to be sent by SDL) and begin the requested PerformInteraction operation.
+
+**Note:** Total character limit depends on platform. Chunks are limited to 500 characters; however, you can have multiple TTS chunks.  This could vary according to the VCA.  
+
+###HMI Status Requirements###
+HMILevel:FULL, Limited
+
+AudioStreamingState:Any
+
+SystemContext:MAIN, MENU, VR
+
+**Note:** When Alert is issued with MENU in effect, Alert is queued and "played" when MENU interaction is completed (i.e. SystemContext reverts to MAIN). When Alert is issued with VR in effect, Alert is queued and "played" when VR interaction is completed (i.e. SystemContext reverts to MAIN).
+
+Note: When both Alert and Speak are queued during MENU or VR, they are "played" back in the order in which they were queued, with all existing rules for "collisions" still in effect.
+
+###Request###
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th> Ver. Available</th>
+  		</tr>
+  		<tr>
+  			<td>ttsChunks</td>
+  			<td>String</td>
+  			<td>An array of 1-100 TTSChunk structs which, taken together, specify the phrase to be spoken.</td>
+  			<td>Y</td>
+  			<td>The array must have 1-100 elements. <br>The total length of the phrase composed from the ttsChunks provided must be less than 500 characters or the request will be rejected. <br>Each chunk can be no more than 500 characters.</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+   </table>
+###Response###
+This Response notifies the application of the completion, interruption, or failure of a Speak Request.
+
+###Non-default Result Codes:###
+
+    - SUCCESS
+    - INVALID_DATA
+    - OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED
+	- DISALLOWED
+	- ABORTED
+###Related Operations###
+Alert
+
+###Example Function Call###
+```java
+Speak req;
+	req = RPCRequestFactory.buildSpeak(ttsText, autoCorrIncID++);
+_sdlProxy.sendRPCRequest(req);
+```
+###ResetGlobalProperties###
+Resets the passed global properties to their default values as defined by SDL
+
+The HELPPROMPT global property default value is generated by SDL consists of the first vrCommand of each Command Menu item defined at the moment PTT is pressed.
+
+The TIMEOUTPROMPT global property default value is the same as the HELPPROMPT global property default value.
