@@ -96,12 +96,15 @@ It is required that every app have their own implementation of the router servic
         extends com.smartdevicelink.transport.SdlRouterService {
     }
     ````
-2. Add the service to your manifest with the following intent filters.
+2. Add the service to your manifest with the following attributes:
 
     ```XML
-     <service android:name=".sdl.SdlRouterService" android:exported="true" />
+     <service android:name=".sdl.SdlRouterService" 
+         android:exported="true"
+         android:process="smartDeviceLink.router"
+     />
     ```
-
+We put the attribute to be in its own process so that if an app crashes or exits abruptly by killing it's own process, other apps will still maintain their connection to the head-unit.
 ##SDL Service
 While the currently SDL library doesn't include a base service to extend upon, it is likely assumed that all/most of the SDL proxy management will happen in a background service. The SDL services lifecycle should  start when the SDL broadcast receiver receives a callback for onSDLEnabled() and ended when the onSDLDisabled is hit. As seen in the SdlBroadcastReceiver example:
 ````Java
