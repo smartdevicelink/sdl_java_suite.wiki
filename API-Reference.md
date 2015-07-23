@@ -213,16 +213,17 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 </table>
 
 ###Response###
-Non-default Result Codes:
-    - SUCCESS
-    - INVALID_DATA
-    - OUT_OF_MEMORY
-    - TOO_MANY_PENDING_REQUESTS
-    - APPLICATION_NOT_REGISTERED
-    - GENERIC_ERROR
-    - REJECTED  
-    - INVALID_ID
-    - IN_USE
+
+###Non-default Result Codes:###
+- SUCCESS
+- INVALID_DATA
+- OUT_OF_MEMORY
+- TOO_MANY_PENDING_REQUESTS
+- APPLICATION_NOT_REGISTERED
+- GENERIC_ERROR
+- REJECTED
+- INVALID_ID
+- IN_USE
 ###Related Operations###
 
 - AddCommand
@@ -267,16 +268,17 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Response###
 Indicates that the corresponding request either failed or succeeded. If the response returns with a SUCCESS result code, this means a command was removed from the Command Menu successfully.
-Non-default Result Codes:
-	- SUCCESS
-	- INVALID_DATA
-	- OUT_OF_MEMORY
-	- TOO_MANY_PENDING_REQUESTS
-	- APPLICATION_NOT_REGISTERED
-	- GENERIC_ERROR
-	- REJECTED
-	- INVALID_ID
-	- IN_USE
+
+###Non-default Result Codes:###
+- SUCCESS
+- INVALID_DATA
+- OUT_OF_MEMORY
+- TOO_MANY_PENDING_REQUESTS
+- APPLICATION_NOT_REGISTERED
+- GENERIC_ERROR
+- REJECTED
+- INVALID_ID
+- IN_USE
 ###Related Operations###
 - AddCommand
 - AddSubMenu
