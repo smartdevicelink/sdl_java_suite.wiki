@@ -213,7 +213,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 </table>
 
 ###Response###
+
 ###Non-default Result Codes:###
+
 * SUCCESS
 * INVALID_DATA
 * OUT_OF_MEMORY
@@ -223,10 +225,13 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 * REJECTED
 * INVALID_ID
 * IN_USE
+
 ###Related Operations###
+
 * AddCommand
 * AddSubMenu
 * DeleteCommand
+
 ###Example Function Call###
 
 ```java
@@ -277,10 +282,13 @@ Indicates that the corresponding request either failed or succeeded. If the resp
 - REJECTED
 - INVALID_ID
 - IN_USE
+
 ###Related Operations###
+
 - AddCommand
 - AddSubMenu
 - DeleteSubMenu
+
 ###Example Function Call###
 ```java
 DeleteCommand req;
