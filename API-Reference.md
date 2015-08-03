@@ -1431,3 +1431,1009 @@ For long presses:
 *	OnButtonEvent (ButtonEventMode = BUTTONDOWN)
 *	OnButtonPress (ButtonPressMode = LONG)
 *	OnButtonEvent (ButtonEventMode = BUTTONUP)
+###HMI Status Requirements##
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+###Request###
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th>Version</th>
+  		</tr>
+  		<tr>
+  			<td>buttonName</td>
+  			<td>ButtonName</td>
+  			<td>Name of the button to subscribe.</td>
+                  <td>Y</td>
+                  <td></td>
+  			<td>SmartDeviceLink 1.0 </td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- UNSUPPORTED_RESOURCE
+	- IGNORED
+	- REJECTED
+
+###Related Operations###
+* UnsubscribeButton
+###Example Function Call###
+```java
+SubscribeButton buttonReq;
+    	buttonReq = RPCRequestFactory.buildSubscribeButton(ButtonName.OK, autoIncCorrID++);
+_sdlProxy.sendRPCRequest(buttonReq);
+```
+###UnSubscribeButton###
+Deletes a subscription to button notifications for the specified button. For more information about button subscriptions, see SubscribeButton.
+
+Application can unsubscribe from a button that is currently being pressed (i.e. has not yet been released), but app will not get button event.
+###HMI Status Requirements###
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Param Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>buttonName</td>
+  			<td>ButtonName</td>
+  			<td>Name of the button to unsubscribe.</td>
+                  <td>Y</td>
+  			<td></td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+   </table>
+
+####Response####
+
+###Non-default Result Codes:###
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- UNSUPPORTED_RESOURCE
+	- IGNORED
+	- REJECTED
+
+###Related Operations###
+* SubscribeButton
+###Example Function Call###
+```java
+RPCMessage req;
+	req = RPCRequestFactory.buildUnsubscribeButton(ButtonName.OK, autoIncCorrID++);
+	_sdlProxy.sendRPCRequest(req);
+```
+###PerformInteraction###
+Performs an application-initiated interaction in which the user can select a Choice from among the specified Choice Sets. For instance, an application may use a PerformInteraction to ask a user to say the name of a song to play. The user's response is only valid if it appears in the specified Choice Sets and is recognized by SDL.
+###HMI Status Requirements###
+
+HMILevel needs to be FULL.
+
+###Request###
+
+  <table border="1" rules="all">
+  		<tr>
+  			<th>Param Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>initialText</td>
+  			<td>String</td>
+  			<td>Displayed when the interaction begins. This text may be overlaid by the "Listening" prompt during the interaction. Text is displayed on first line of multiline display, and is centered. If text does not fit on line, it will be truncated</td>
+                  <td>Y</td>
+  			<td>maxlength:500</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>initialPrompt</td>
+  			<td>TTSChunk</td>
+  			<td>An array of one or more TTSChunks that, taken together, specify what is to be spoken to the user at the start of an interaction.</td>
+                  <td>Y</td>
+  			<td>minsize:1<br>maxsize:100</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>interactionMode</td>
+  			<td>InteractionMode</td>
+  			<td>Indicates how user selects interaction choice. User can choose either by voice (VR_ONLY), by visual selection from the menu (MANUAL_ONLY), or by either mode (BOTH). </td>
+                  <td>Y</td>
+  			<td></td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>interactionChoiceSetIDList</td>
+  			<td>Integer</td>
+  			<td>Array of one or more Choice Set IDs. User can select any choice from any of the specified Choice Sets.</td>
+                  <td>Y</td>
+  			<td>minsize:0<br>maxsize:100<br>minvalue:0<br>maxvalue:2000000000</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>helpPrompt</td>
+  			<td>TTSChunk</td>
+  			<td>An array of TTSChunks which, taken together, specify the help phrase to be spoken when the user says "help" during the VR session. <br>If this parameter is omitted, the help prompt will be constructed by SDL from the first vrCommand of each choice of all the Choice Sets specified in the interactionChoiceSetIDList parameter. </td>
+                  <td>N</td>
+  			<td>minsize:1<br>maxsize:100<br><p><p>The helpPrompt specified in SetGlobalProperties is not used by PerformInteraction.</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>timeoutPrompt</td>
+  			<td>TTSChunk</td>
+  			<td>An array of TTSChunks which, taken together, specify the phrase to be spoken when the listen times out during the VR session. <br>If this parameter is omitted, the timeout prompt will be the same as the help prompt (see helpPrompt parameter). </td>
+                  <td>N</td>
+  			<td>The timeoutPrompt specified in SetGlobalProperties is not used by PerformInteraction. <br>minsize:1<br>maxsize:100</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>timeout</td>
+  			<td>Integer</td>
+  			<td>The amount of time, in milliseconds, SDL will wait for the user to make a choice (VR or Menu). If this time elapses without the user making a choice, the timeoutPrompt will be spoken. After this timeout value has been reached, the interaction will stop and a subsequent interaction will take place after SDL speaks the timeout prompt. If that times out as well, the interaction will end completely. If omitted, the default is 10000ms.</td>
+                  <td>N</td>
+  			<td>minvalue:5000<br>maxvalue:100000<br>defvalue:10000</td>
+  			<td>SmartDeviceLink 1.0</td>
+  		</tr>
+  		<tr>
+  			<td>vrHelp</td>
+  			<td>VrHelpItem</td>
+  			<td>Ability to send suggested VR Help Items to display on-screen during Perform Interaction If omitted on supported displays, the default SDL generated list of suggested choices will be displayed.</td>
+                  <td>N</td>
+  			<td>Min = 1<br>Max = 100</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>interactionLayout</td>
+  			<td>LayoutMode</td>
+  			<td>See LayoutMode</td>
+                  <td>N</td>
+  			<td></td>
+  			<td>SmartDeviceLink 3.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+Indicates that interaction is complete, or was rejected.
+An interaction can complete when the user selects a choice, or when the interaction times out (no user selection was made), or when the interaction was interrupted by the user (pressing PTT or Menu button), or by system events (e.g. phone call), etc.
+This is sent to the mobile application after the user makes a choice from the PerformInteraction Request; or if the user fails to make a selection and the Request times out. Two additional parameters, cmdID and triggerSource, are provided with this Response. The cmdID parameter represents the ID of the Choice in the InteractionChoices that was selected by the user. The triggerSource parameter indicates where said Choice selection came from (either Menu or VR).
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED
+	- INVALID_ID
+	- DUPLICATE_NAME
+	- TIMED_OUT
+	- ABORTED
+	- UNSUPPORTED_RESOURCE
+	- WARNINGS
+
+###Related Operations##
+
+* CreateInteractionChoiceSet
+* DeleteInteractionChoiceSet
+
+###Example Function Call###
+
+```java
+RPCMessage req;
+req = RPCRequestFactory.buildPerformInteraction(initPrompt, displayText, interactionChoiceSetIDList, helpPrompt, timeoutPrompt, interactionMode, timeout, autoIncCorrID++);
+_sdlProxy.sendRPCRequest(req);
+```
+###PerformAudioPassThru###
+
+This will open an audio pass thru session. By doing so the app can receive audio data through the vehicle’s microphone.
+###HMI Status Requirements###
+
+HMILevel needs to be FULL or LIMITED.
+
+###Request###
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th> Version</th>
+  		</tr>
+  		<tr>
+  			<td>initialPrompt</td>
+  			<td>TTSChunk[]</td>
+  			<td>SDL will speak this prompt before opening the audio pass thru session. </td>
+                  <td>N</td>
+                  <td>This is an array of text chunks of type TTSChunk. The array must have at least one item If omitted, then no initial prompt is spoken: <br> Array Minsize: 1<br> Array Maxsize: 100</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>audioPassThruDisplayText1</td>
+  			<td>String</td>
+  			<td>First line of text displayed during audio capture.</td>
+                  <td>N</td>
+                  <td>Maxlength = 500</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>samplingRate</td>
+  			<td>SamplingRate</td>
+  			<td>This value shall is allowed to be 8 or 16 or 22 or 44 khz.</td>
+                  <td>Y</td>
+                  <td></td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>maxDuration</td>
+  			<td>Integer</td>
+  			<td>The maximum duration of audio recording in milliseconds.</td>
+                  <td>Y</td>
+                  <td>Minvalue: 1<br> Maxvalue: 1000000</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>bitsPerSample</td>
+  			<td>BitsPerSample</td>
+  			<td>Specifies the quality the audio is recorded - 8 bit or 16 bit.</td>
+                  <td>Y</td>
+                  <td></td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>audioType</td>
+  			<td>AudioType</td>
+  			<td>Specifies the type of audio data being requested.</td>
+                  <td>Y</td>
+                  <td></td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>muteAudio</td>
+  			<td>Boolean</td>
+  			<td>N</td>
+                  <td>N</td>
+                  <td></td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- DISALLOWED
+	- REJECTED
+	- ABORTED
+	- RETRY
+
+###Related Operations###
+
+EndAudioPassThru
+###EndAudioPassThru###
+
+When this request is invoked, the audio capture stops
+
+###HMI Status Requirements###
+
+HMILevel needs to be FULL or LIMITED.
+###Request###
+
+No parameters.
+
+###Response###
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED
+	- DISALLOWED  
+
+###Related Operations###
+
+PerformAudioPassThru
+
+###SubscribeVehicleData###
+
+Subscribes for specific published vehicle data items. The data will be only sent, if it has changed.
+The application will be notified by the onVehicleData notification whenever new data is available. The update rate is very much dependent on sensors, vehicle architecture and vehicle type. Be also prepared for the situation that a signal is not available on a vehicle.
+To unsubscribe the notifications, use unsubscribe with the same subscriptionType.
+
+###HMI Status Requirements###
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th>SmartDeviceLink Version</th>
+  		</tr>
+  		<tr>
+  			<td>gps</td>
+  			<td>Boolean</td>
+  			<td>GPS data. </td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>speed</td>
+  			<td>Boolean</td>
+  			<td>The vehicle speed in kilometers per hour</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>rpm</td>
+  			<td>Boolean</td>
+  			<td>The number of revolutions per minute of the engine</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel</td>
+  			<td>Boolean</td>
+  			<td>The fuel level in the tank (percentage)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel_State</td>
+  			<td>Boolean</td>
+  			<td>The fuel level state</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>instantFuelConsumption</td>
+  			<td>Boolean</td>
+  			<td>The instantaneous fuel consumption in microlitres</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>externalTemperature</td>
+  			<td>Boolean</td>
+  			<td>The external temperature in degrees celsius</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>prndl</td>
+  			<td>Boolean</td>
+  			<td>Currently selected gear.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>tirePressure</td>
+  			<td>Boolean</td>
+  			<td>Tire pressure status</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>odometer</td>
+  			<td>Boolean</td>
+  			<td>Odometer in km</td>
+                  <td>N</td>
+                  <td>Max Length: 500</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>beltStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the seat belts</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>bodyInformation</td>
+  			<td>Boolean</td>
+  			<td>The body information including ignition status and internal temp</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>deviceStatus</td>
+  			<td>Boolean</td>
+  			<td>The device status including signal and battery strength</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>driverBraking</td>
+  			<td>Boolean</td>
+  			<td>The status of the brake pedal</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>wiperStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the wipers</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>headLampStatus</td>
+  			<td>Boolean</td>
+  			<td>Status of the head lamps</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>engineTorque</td>
+  			<td>Boolean</td>
+  			<td>Torque value for engine (in Nm) on non-diesel variants</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>accPedalPosition</td>
+  			<td>Boolean</td>
+  			<td>Accelerator pedal position (percentage depressed)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>steeringWheelAngle</td>
+  			<td>Boolean</td>
+  			<td>Current angle of the steering wheel (in deg)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>eCallInfo</td>
+  			<td>Boolean</td>
+  			<td>Emergency Call notification and confirmation data.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>airbagStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the air bags.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>emergencyEvent</td>
+  			<td>Boolean</td>
+  			<td>Information related to an emergency event (and if it occurred).</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>clusterModeStatus</td>
+  			<td>Boolean</td>
+  			<td>The status modes of the instrument panel cluster.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>myKey</td>
+  			<td>Boolean</td>
+  			<td>Information related to the MyKey feature.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+	- SUCCESS
+	- WARNINGS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- IGNORED
+	- DISALLOWED
+	- USER_DISALLOWED
+
+###UnsubscribeVehicleData###
+
+This function is used to unsubscribe the notifications from the subscribeVehicleData function.
+
+###HMI Status Requirements###
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th>Version</th>
+  		</tr>
+  		<tr>
+  			<td>gps</td>
+  			<td>Boolean</td>
+  			<td>GPS data. See {@linkplain GPSdata} for details</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>speed</td>
+  			<td>Boolean</td>
+  			<td>The vehicle speed in kilometers per hour</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>rpm</td>
+ 			<td>Boolean</td>
+  			<td>The number of revolutions per minute of the engine</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel</td>
+  			<td>Boolean</td>
+  			<td>The fuel level in the tank (percentage)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel_State</td>
+  			<td>Boolean</td>
+  			<td>The fuel level state</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>instantFuelConsumption</td>
+  			<td>Boolean</td>
+  			<td>The instantaneous fuel consumption in microlitres</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>externalTemperature</td>
+  			<td>Boolean</td>
+  			<td>The external temperature in degrees celsius</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>prndl</td>
+ 			<td>Boolean</td>
+  			<td>Currently selected gear.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>tirePressure</td>
+  			<td>Boolean</td>
+  			<td>Tire pressure status</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>odometer</td>
+  			<td>Boolean</td>
+  			<td>Odometer in km</td>
+                  <td>N</td>
+                  <td>Max Length: 500</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>beltStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the seat belts</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>bodyInformation</td>
+  			<td>Boolean</td>
+  			<td>The body information including ignition status and internal temp</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>deviceStatus</td>
+  			<td>Boolean</td>
+  			<td>The device status including signal and battery strength</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>driverBraking</td>
+  			<td>Boolean</td>
+  			<td>The status of the brake pedal</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>wiperStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the wipers</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>headLampStatus</td>
+  			<td>Boolean</td>
+  			<td>Status of the head lamps</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>engineTorque</td>
+  			<td>Boolean</td>
+  			<td>Torque value for engine (in Nm) on non-diesel variants</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>accPedalPosition</td>
+  			<td>Boolean</td>
+  			<td>Accelerator pedal position (percentage depressed)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>steeringWheelAngle</td>
+  			<td>Boolean</td>
+  			<td>Current angle of the steering wheel (in deg)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+ 		</tr>
+  		<tr>
+  			<td>eCallInfo</td>
+  			<td>Boolean</td>
+  			<td>Emergency Call notification and confirmation data.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>airbagStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the air bags.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>emergencyEvent</td>
+  			<td>Boolean</td>
+  			<td>Information related to an emergency event (and if it occurred).</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>clusterModeStatus</td>
+  			<td>Boolean</td>
+  			<td>The status modes of the instrument panel cluster.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>myKey</td>
+  			<td>Boolean</td>
+  			<td>Information related to the MyKey feature.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- WARNINGS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- IGNORED
+	- DISALLOWED
+
+###Related Operations###
+
+* SubscribeVehicleData
+* GetVehicleData
+
+###GetVehicleData###
+
+Non-periodic vehicle data read request.
+
+###HMI Status Requirements###
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
+
+ <table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th>Version</th>
+ 		</tr>
+  		<tr>
+  			<td>gps</td>
+  			<td>Boolean</td>
+  			<td>GPS data. See {@linkplain GPS data }for details</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>speed</td>
+  			<td>Boolean</td>
+  			<td>The vehicle speed in kilometers per hour</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>rpm</td>
+  			<td>Boolean</td>
+  			<td>The number of revolutions per minute of the engine</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel</td>
+  			<td>Boolean</td>
+  			<td>The fuel level in the tank (percentage)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>fuelLevel_State</td>
+  			<td>Boolean</td>
+  			<td>The fuel level state</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>instantFuelConsumption</td>
+  			<td>Boolean</td>
+  			<td>The instantaneous fuel consumption in microlitres</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>externalTemperature</td>
+  			<td>Boolean</td>
+  			<td>The external temperature in degrees celsius</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>vin</td>
+  			<td>Boolean</td>
+  			<td>Vehicle identification number</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>prndl</td>
+  			<td>Boolean</td>
+  			<td>Currently selected gear.</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>tirePressure</td>
+  			<td>Boolean</td>
+  			<td>Tire pressure status</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>odometer</td>
+  			<td>Boolean</td>
+  			<td>Odometer in km</td>
+                  <td>N</td>
+                  <td>Max Length: 500</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>beltStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the seat belts</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>bodyInformation</td>
+  			<td>Boolean</td>
+  			<td>The body information including ignition status and internal temp</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>deviceStatus</td>
+  			<td>Boolean</td>
+  			<td>The device status including signal and battery strength</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>driverBraking</td>
+  			<td>Boolean</td>
+  			<td>The status of the brake pedal</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>wiperStatus</td>
+  			<td>Boolean</td>
+  			<td>The status of the wipers</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>headLampStatus</td>
+  			<td>Boolean</td>
+  			<td>Status of the head lamps</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>engineTorque</td>
+  			<td>Boolean</td>
+  			<td>Torque value for engine (in Nm) on non-diesel variants</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>accPedalPosition</td>
+  			<td>Boolean</td>
+  			<td>Accelerator pedal position (percentage depressed)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>steeringWheelAngle</td>
+  			<td>Boolean</td>
+  			<td>Current angle of the steering wheel (in deg)</td>
+                  <td>N</td>
+                  <td>Subscribable</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+
+-	SUCCESS
+-	INVALID_DATA
+-	OUT_OF_MEMORY
+-	TOO_MANY_PENDING_REQUESTS
+-	APPLICATION_NOT_REGISTERED
+-	GENERIC_ERROR
+-	REJECTED
+-	VEHICLE_DATA_NOT_ALLOWED
+-	VEHICLE_DATA_NOT_AVAILABLE
+-	USER_DISALLOWED
+
+###ReadDID###
+
+Non-periodic vehicle data read request. This is an RPC to get diagnostics data from certain vehicle modules. DIDs of a certain module might differ from vehicle type to vehicle type.
+
+###HMI Status Requirements###
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
