@@ -115,9 +115,13 @@ _sdlProxy.sendRPCRequest(commandReq);
 ###AddSubMenu###
 Adds a SubMenu to the Command Menu (See the Programming Guide for a discussion of Command Menu). A SubMenu can only be added to the Top Level Menu (i.e. a SubMenu cannot be added to a SubMenu), and may only contain commands as children.
 For a discussion of conflict with user-initiated interaction, see AddCommand.
+
 ###HMI Status Requirements###
+
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
 ###Request###
+
 <b>Parameter List</b>
 <table border="1" rules="all">
    <tr>
@@ -2518,7 +2522,6 @@ HMI Status Requirements
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Request###
-
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -2631,7 +2634,6 @@ Creates a full screen or pop-up overlay (depending on platform) with a single us
 HMILevel needs to be FULL.
 
 ###Request###
-
  <table border="1" rules="all">
   		<tr>
   			<th>Param Name</th>
