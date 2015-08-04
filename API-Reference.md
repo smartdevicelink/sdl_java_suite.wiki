@@ -1119,7 +1119,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		<tr>
   			<td>helpPrompt</td>
   			<td>TTSChunk</td>
-  			<td>The help prompt. An array of text chunks of type TTSChunk. See {@linkplain TTSChunk}.The array must have at least one item.</td>
+  			<td>The help prompt. An array of text chunks of type TTSChunk. See TTSChunk.The array must have at least one item.</td>
                   <td>N</td>
   			<td>Array must have at least one element.<br>Only optional it timeoutPrompt has been specified.<br>minsize:1<br> maxsize: 100</td>
   			<td>SmartDeviceLink 1.0</td>
@@ -1274,6 +1274,7 @@ Updates the application's display text area, regardless of whether or not this t
 The content of the application's display text area is visible to the user when the application's HMILevel is FULL or LIMITED, and the SystemContext=MAIN and no Alert is in progress.
 
 The Show operation cannot be used to create an animated scrolling screen. To avoid distracting the driver, Show commands cannot be issued more than once every 4 seconds. Requests made more frequently than this will be rejected.
+
 ###HMI Status Requirements###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
@@ -1401,6 +1402,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- DISALLOWED  
 	- UNSUPPORTED_RESOURCE
 	- ABORTED
+
 ###Related Operations###
 
 * Alert
@@ -1431,9 +1433,11 @@ For long presses:
 *	OnButtonEvent (ButtonEventMode = BUTTONDOWN)
 *	OnButtonPress (ButtonPressMode = LONG)
 *	OnButtonEvent (ButtonEventMode = BUTTONUP)
-###HMI Status Requirements##
+
+###HMI Status Requirements###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
 ###Request###
 
 <table border="1" rules="all">
@@ -1469,18 +1473,25 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- REJECTED
 
 ###Related Operations###
+
 * UnsubscribeButton
+
 ###Example Function Call###
+
 ```java
 SubscribeButton buttonReq;
     	buttonReq = RPCRequestFactory.buildSubscribeButton(ButtonName.OK, autoIncCorrID++);
 _sdlProxy.sendRPCRequest(buttonReq);
 ```
+
 ###UnSubscribeButton###
+
 Deletes a subscription to button notifications for the specified button. For more information about button subscriptions, see SubscribeButton.
 
 Application can unsubscribe from a button that is currently being pressed (i.e. has not yet been released), but app will not get button event.
+
 ###HMI Status Requirements###
+
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
@@ -1508,6 +1519,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 ####Response####
 
 ###Non-default Result Codes:###
+
 	- SUCCESS
 	- INVALID_DATA
 	- OUT_OF_MEMORY
@@ -1519,15 +1531,20 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- REJECTED
 
 ###Related Operations###
+
 * SubscribeButton
+
 ###Example Function Call###
+
 ```java
 RPCMessage req;
 	req = RPCRequestFactory.buildUnsubscribeButton(ButtonName.OK, autoIncCorrID++);
 	_sdlProxy.sendRPCRequest(req);
 ```
 ###PerformInteraction###
+
 Performs an application-initiated interaction in which the user can select a Choice from among the specified Choice Sets. For instance, an application may use a PerformInteraction to ask a user to say the name of a song to play. The user's response is only valid if it appears in the specified Choice Sets and is recognized by SDL.
+
 ###HMI Status Requirements###
 
 HMILevel needs to be FULL.
@@ -1654,11 +1671,13 @@ _sdlProxy.sendRPCRequest(req);
 ###PerformAudioPassThru###
 
 This will open an audio pass thru session. By doing so the app can receive audio data through the vehicle’s microphone.
+
 ###HMI Status Requirements###
 
 HMILevel needs to be FULL or LIMITED.
 
 ###Request###
+
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -1743,7 +1762,8 @@ HMILevel needs to be FULL or LIMITED.
 
 ###Related Operations###
 
-EndAudioPassThru
+* EndAudioPassThru
+
 ###EndAudioPassThru###
 
 When this request is invoked, the audio capture stops
@@ -1751,6 +1771,7 @@ When this request is invoked, the audio capture stops
 ###HMI Status Requirements###
 
 HMILevel needs to be FULL or LIMITED.
+
 ###Request###
 
 No parameters.
@@ -1990,6 +2011,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 ###Response###
 
 ###Non-default Result Codes:###
+
 	- SUCCESS
 	- WARNINGS
 	- INVALID_DATA
@@ -2010,6 +2032,7 @@ This function is used to unsubscribe the notifications from the subscribeVehicle
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Request###
+
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -2540,6 +2563,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 ###ScrollableMessage###
 
 Creates a full screen overlay containing a large block of formatted text that can be scrolled with up to 8 SoftButtons defined.
+
 ###HMI Status Requirements###
 
 HMILevel needs to be FULL.
@@ -2600,6 +2624,7 @@ HMILevel needs to be FULL.
 ###Slider###
 
 Creates a full screen or pop-up overlay (depending on platform) with a single user controlled slider.
+
 ###HMI Status Requirements###
 
 HMILevel needs to be FULL.
@@ -2747,6 +2772,7 @@ HMILevel any.
 ###Response###
 
 ###Non-default Result Codes:###
+
 	- SUCCESS
 	- INVALID_DATA
 	- OUT_OF_MEMORY
@@ -2773,6 +2799,7 @@ All functions.
 Used to push a binary data onto the SDL module from a mobile device, such as icons and album art.
 
 ###Request###
+
  <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -2833,19 +2860,21 @@ Used to push a binary data onto the SDL module from a mobile device, such as ico
    </table>
 
 ###Response###
+
 Response is sent, when the file data was copied (success case). Or when an error occurred.
 
 ###Non-default Result Codes:###
 
-•	SUCCESS
-•	INVALID_DATA
-•	OUT_OF_MEMORY
-•	TOO_MANY_PENDING_REQUESTS
-•	APPLICATION_NOT_REGISTERED
-•	GENERIC_ERROR
-•	REJECTED
+* SUCCESS
+* INVALID_DATA
+* OUT_OF_MEMORY
+* TOO_MANY_PENDING_REQUESTS
+* APPLICATION_NOT_REGISTERED
+* GENERIC_ERROR
+* REJECTED
 
 ###Related Operations###
+
 * DeleteFile
 * ListFiles
 
@@ -2881,7 +2910,7 @@ Not supported on first generation SDL vehicles.
 ###Response###
 
 ###Non-default Result Codes:###
-* Non-default Result Codes:
+
 * SUCCESS
 * INVALID_DATA
 * OUT_OF_MEMORY
@@ -2891,10 +2920,12 @@ Not supported on first generation SDL vehicles.
 * REJECTED
 
 ###Related Operations###
+
 * PutFile
 * ListFiles
 
 ###ListFiles###
+
 Requests the current list of resident filenames for the registered app.
 
 ###Request###
@@ -2921,6 +2952,7 @@ Returns the current list of resident filenames for the registered app along with
 Used to set existing local file on SDL as the app's icon. Not supported on first generation SDL vehicles.
 
 ###Request###
+
 <table border="1" rules="all">
   		<tr>
   			<th>Param Name</th>
@@ -3059,6 +3091,7 @@ The application will not receive OnButtonEvent notification when HMILevel is BAC
   <td>SmartDeviceLink 2.0</td>
   </tr>
   </table>
+
 ###Related Operations###
 
 * SubscribeButton
