@@ -2437,3 +2437,642 @@ Non-periodic vehicle data read request. This is an RPC to get diagnostics data f
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Request###
+
+ <table border="1" rules="all">
+  		<tr>
+  			<th>Param Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>ecuName</td>
+  			<td>Integer</td>
+  			<td>Name of ECU.</td>
+                  <td>Y</td>
+  			<td>Minvalue: 0<br>Maxvalue: 65535</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+
+  		<tr>
+  			<td>didLocation</td>
+  			<td>Integer</td>
+  			<td>Get raw data from vehicle data DID location(s).</td>
+                  <td>Y</td>
+  			<td>Minvalue: 0<br>Maxvalue: 65535</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  			<td>appID</td>
+  			<td>Integer</td>
+  			<td>ID of the application that requested this RPC.</td>
+                  <td>Y</td>
+  			<td></td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+Non-default Result Codes:
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED  
+	- DISALLOWED
+	- USER_DISALLOWED
+	- TRUNCATED_DATA
+
+###GetDTCs###
+
+This RPC allows you to request diagnostic module trouble codes from a vehicle module.
+HMI Status Requirements
+
+HMILevel needs to be FULL, LIMITED, or BACKGROUND.
+
+###Request###
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th>Version</th>
+  		</tr>
+  		<tr>
+  			<td>ecuName</td>
+  			<td>Integer</td>
+  			<td>Name of ECU.</td>
+                  <td>Y</td>
+                  <td>Min Value: 0<br>Max Value: 65535</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+  		<tr>
+  			<td>dtcMask</td>
+  			<td>Integer</td>
+  			<td>DTC Mask Byte to be sent in diagnostic request to module.</td>
+                  <td>N</td>
+                  <td>Min Value: 0<br>Max Value: 255</td>
+  			<td>SmartDeviceLink 2.0 </td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED  
+	- DISALLOWED
+	- USER_DISALLOWED
+ 	- TRUNCATED_DATA
+
+###ScrollableMessage###
+
+Creates a full screen overlay containing a large block of formatted text that can be scrolled with up to 8 SoftButtons defined.
+###HMI Status Requirements###
+
+HMILevel needs to be FULL.
+
+###Request###
+
+ <table border="1" rules="all">
+ 		<tr>
+ 			<th>Name</th>
+ 			<th>Type</th>
+ 			<th>Description</th>
+                 <th>Reg.</th>
+               <th>Notes</th>
+ 			<th>Version</th>
+ 		</tr>
+ 		<tr>
+ 			<td>scrollableMessageBody</td>
+ 			<td>String</td>
+ 			<td>Body of text that can include newlines and tabs.</td>
+                 <td>Y</td>
+                 <td></td>
+ 			<td>SmartDevice Link 1.0 </td>
+ 		</tr>
+ 		<tr>
+ 			<td>timeout</td>
+ 			<td>Integer</td>
+ 			<td>App defined timeout.  Indicates how long of a timeout from the last action (i.e. scrolling message resets timeout).</td>
+                 <td>N</td>
+                 <td>minvalue=1000<br> maxvalue=65535<br> defvalue=30000</td>
+ 			<td>SmartDevice Link 1.0 </td>
+ 		</tr>
+ 		<tr>
+ 			<td>softButtons</td>
+ 			<td>SoftButton</td>
+ 			<td>App defined SoftButtons. If omitted on supported displays, only the system defined "Close" SoftButton will be displayed.</td>
+                 <td>N</td>
+                 <td>minsize=0<br> maxsize=8</td>
+ 			<td>SmartDevice Link 1.0 </td>
+ 		</tr>
+  </table>
+
+###Response###
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- CHAR_LIMIT_EXCEEDED
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- DISALLOWED
+	- UNSUPPORTED_RESOURCE
+	- REJECTED
+	- ABORTED
+
+###Slider###
+
+Creates a full screen or pop-up overlay (depending on platform) with a single user controlled slider.
+###HMI Status Requirements###
+
+HMILevel needs to be FULL.
+
+###Request###
+
+ <table border="1" rules="all">
+  		<tr>
+  			<th>Param Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>numTicks</td>
+  			<td>Integer</td>
+  			<td>Number of selectable items on a horizontal axis.</td>
+                  <td>Y</td>
+  			<td>Minvalue=2 <br>Maxvalue=26</td>
+  			<td>SmartDeviceLink 2.0</td>
+ 		</tr>
+
+  		<tr>
+  			<td>position</td>
+  			<td>Integer</td>
+  			<td>Initial position of slider control (cannot exceed numTicks),</td>
+                  <td>Y</td>
+  			<td>Minvalue=1<br>Maxvalue=26</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>sliderHeader</td>
+  			<td>String</td>
+  			<td>Text header to display</td>
+                  <td>N</td>
+  			<td>Maxlength=500</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>sliderFooter</td>
+  			<td>Integer</td>
+  			<td>Text footer to display (meant to display min/max threshold descriptors).<br> For a static text footer, only one footer string shall be provided in the array. For a dynamic text footer, the number of footer text string in the array must match the numTicks value.For a dynamic text footer, text array string should correlate with potential slider position index.If omitted on supported displays, no footer text shall be displayed.</td>
+                  <td>N</td>
+  			<td>Maxlength=500<br>Minvalue=1<br> Maxvalue=26</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+
+  		<tr>
+  			<td>timeout</td>
+  			<td>String</td>
+  			<td>App defined timeout.  Indicates how long of a timeout from the last action (i.e. sliding control resets timeout). If omitted, the value is set to 10000.</td>
+                  <td>N</td>
+  			<td>Minvalue=0<br>Maxvalue=65535<br>Defvalue= 10000</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+*  SAVED
+*  INVALID_DATA
+*  OUT_OF_MEMORY
+*  TOO_MANY_PENDING_REQUESTS
+*  APPLICATION_NOT_REGISTERED
+*  GENERIC_ERROR
+*  DISALLOWED
+*  UNSUPPORTED_RESOURCE
+*  REJECTED
+*  ABORTED
+* TIMED_OUT
+
+###ChangeRegistration###
+
+If the app recognizes during the app registration that the SDL HMI language (voice/TTS and/or display) does not match the app language, the app will be able (but does not need) to change this registration with changeRegistration prior to app being brought into focus.
+
+###HMI Status Requirements###
+
+HMILevel any.
+
+###Request###
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>Language</td>
+  			<td>Language</td>
+  			<td>Requested SDL voice engine (VR+TTS) language registration.</td>
+                  <td>Y</td>
+  			<td></td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>hmiDisplayLanguage</td>
+  			<td>Language</td>
+  			<td>Request display language registration.</td>
+                  <td>Y</td>
+  			<td>Minvalue=0 <br>Maxvalue=2000000000</td>
+  			<td>SmartDeviceLink 2.0</td>
+ 		</tr>
+
+            <tr>
+  			<td>appName</td>
+  			<td>String</td>
+  			<td>Request new app name registration</td>
+                  <td>N</td>
+                  <td>maxlength:100</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>ttsName</td>
+  			<td>TTSChunk</td>
+  			<td>Request new ttsName registration</td>
+                  <td>N</td>
+                  <td>minsize:1<br> maxsize:100</td>
+  			<td>SmartDeviceLink 2.0</td>
+ 		</tr>
+             <tr>
+  			<td>ngnMediaScreenAppName</td>
+  			<td>String</td>
+  			<td>Request new app short name registration</td>
+                  <td>N</td>
+                  <td>maxlength: 100</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>vrSynonyms</td>
+  			<td>String</td>
+  			<td>Request new VR synonyms registration</td>
+                 <td>N</td>
+                  <td>maxlength: 40<br>minsize:1<br>maxsize:100</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED  
+	- DISALLOWED
+
+###Related Operations###
+
+* RegisterAppInterface
+
+###GenericResponse###
+
+Generic Response is sent, when the name of a received msg cannot be retrieved. Only used in case of an error. Currently, only resultCode INVALID_DATA is used.
+
+###Related Operations###
+
+All functions.
+
+###PutFile###
+
+Used to push a binary data onto the SDL module from a mobile device, such as icons and album art.
+
+###Request###
+ <table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>FileName</td>
+  			<td>String</td>
+  			<td>File reference name.</td>
+                  <td>Y</td>
+  			<td>Maxlength=500</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>fileType</td>
+  			<td>FileType</td>
+  			<td>Selected file type.</td>
+                 <td>Y</td>
+  			<td></td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>persistentFile</td>
+  			<td>Boolean</td>
+  			<td>Indicates if the file is meant to persist between sessions / ignition cycles.<br> If set to TRUE,then the system will aim to persist this file through session / cycles.<br>While files with this designation will have priority over others,<br> they are subject to deletion by the system at any time.<br> In the event of automatic deletion by the system,<br> the app will receive a rejection and have to resend the file.<br> If omitted, the value will be set to false.</td>
+                  <td>N</td>
+  			<td></td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+  		<tr>
+  			<td>systemFile</td>
+  			<td>Boolean</td>
+  			<td>Indicates if the file is meant to be passed thru core to elsewhere on the system. If set to TRUE, then the system will instead pass the data thru as it arrives to a predetermined area outside of core. If omitted, the value will be set to false.</td>
+                  <td>N</td>
+  			<td></td>
+  			<td>SmartDeviceLink 2.3.2</td>
+  		</tr>
+  		<tr>
+  			<td>offset</td>
+  			<td>Float</td>
+  			<td>Optional offset in bytes for resuming partial data chunks</td>
+                  <td>N</td>
+  			<td>Minvalue=0 <br>Maxvalue=100000000000</td>
+  			<td>SmartDeviceLink 2.3.2</td>
+  		</tr>
+  		<tr>
+  			<td>length</td>
+  			<td>Float</td>
+  			<td>Optional length in bytes for resuming partial data chunks. If offset is set to 0, then length is the total length of the file to be downloaded</td>
+                  <td>N</td>
+  			<td>Minvalue=0<br> Maxvalue=100000000000</td>
+  			<td>SmartDeviceLink 2.3.2</td>
+ 		</tr>
+   </table>
+
+###Response###
+Response is sent, when the file data was copied (success case). Or when an error occurred.
+
+###Non-default Result Codes:###
+
+•	SUCCESS
+•	INVALID_DATA
+•	OUT_OF_MEMORY
+•	TOO_MANY_PENDING_REQUESTS
+•	APPLICATION_NOT_REGISTERED
+•	GENERIC_ERROR
+•	REJECTED
+
+###Related Operations###
+* DeleteFile
+* ListFiles
+
+###DeleteFile###
+
+Used to delete a file resident on the SDL module in the app's local cache.
+Not supported on first generation SDL vehicles.
+
+###HMI Status Requirements###
+
+
+###Request###
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th>Reg.</th>
+                <th>Notes</th>
+  			<th>SmartDeviceLink 2.0</th>
+  		</tr>
+  		<tr>
+  			<td>SDLFileName</td>
+  			<td>String</td>
+  			<td> File reference name.</td>
+                  <td>Y</td>
+                  <td>maxlength:500</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+* Non-default Result Codes:
+* SUCCESS
+* INVALID_DATA
+* OUT_OF_MEMORY
+* TOO_MANY_PENDING_REQUESTS
+* APPLICATION_NOT_REGISTERED
+* GENERIC_ERROR
+* REJECTED
+
+###Related Operations###
+* PutFile
+* ListFiles
+
+###ListFiles###
+Requests the current list of resident filenames for the registered app.
+
+###Request###
+
+No parameters.
+
+####Response###
+
+Returns the current list of resident filenames for the registered app along with the current space available.
+
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED
+
+###SetAppIcon###
+
+Used to set existing local file on SDL as the app's icon. Not supported on first generation SDL vehicles.
+
+###Request###
+<table border="1" rules="all">
+  		<tr>
+  			<th>Param Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>SDLFileName</td>
+  			<td>String</td>
+  			<td>File reference name.</td>
+                  <td>Y</td>
+  			<td>Maxlength=500</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED
+
+###SetDisplayLayout###
+
+Used to set an alternate display layout. If not sent, default screen for given platform will be shown.
+
+###Request###
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Param Name</th>
+  			<th>Type</th>
+  			<th>Description</th>
+                  <th> Req.</th>
+  			<th>Notes</th>
+  			<th>Version Available</th>
+  		</tr>
+  		<tr>
+  			<td>displayLayout</td>
+  			<td>string</td>
+  			<td>Predefined or dynamically created screen layout.<br> Currently only predefined screen layouts are defined.<br> Predefined layouts include: "ONSCREEN_PRESETS"<br> Custom screen containing app-defined onscreen presets. <br></td>
+                  <td>Y</td>
+  			<td>maxlength: 500</td>
+  			<td>SmartDeviceLink 2.0</td>
+  		</tr>
+
+   </table>
+
+###Response###
+
+###Non-default Result Codes:###
+
+	- SUCCESS
+	- INVALID_DATA
+	- OUT_OF_MEMORY
+	- TOO_MANY_PENDING_REQUESTS
+	- APPLICATION_NOT_REGISTERED
+	- GENERIC_ERROR
+	- REJECTED
+
+###Notifications###
+
+Notifications indicate to the application that an event has happened on SDL. These events include things such as: the user pressing a button, user-initiated interactions completing, a change in HMILevel or AudioStreamingState, etc. The notification indicates that the event has occurred, and provides data associated with that event (e.g. an interaction selection, button name, etc.).
+The HMI Status Requirements section for each notification indicates under which HMI Status conditions the notification can be received.
+Notifications do not contain a correlationID because a notification does not correlate to any specific request.
+
+###OnButtonEvent###
+
+Notifies application that user has depressed or released a button to which the application has subscribed.
+Further information about button events and button-presses can be found at SubscribeButton.
+HMI Status Requirements
+
+<table border="1" rules="all">
+  		<tr>
+  			<th>Element</th>
+  			<th>Requirement</th>
+  		</tr>
+ 		<tr>
+ 			<td>HMILevel</td>
+  			<td> The application will receive OnButtonEvent notifications for all subscribed buttons when HMILevel is FULL.
+The application will receive OnButtonEvent notifications for subscribed media buttons when HMILevel is LIMITED.
+Media buttons include SEEKLEFT, SEEKRIGHT, TUNEUP, TUNEDOWN, and PRESET_0-PRESET_9.
+The application will not receive OnButtonEvent notification when HMILevel is BACKGROUND</td>
+  			  		</tr>
+ <tr>
+ 			<td>AudioStreamingState</td>
+  			<td> ANY</td>
+  			  		</tr>
+<tr>
+ 			<td>SystemContext</td>
+  			<td> MAIN, VR. In MENU, only PRESET buttons. In VR, pressing any subscribable button will cancel VR.</td>
+  			  		</tr>
+
+  </table>
+<table  border="1" rules="all">
+  <tr>
+  <th>Name</th>
+  <th>Type</th>
+  <th>Description</th>
+  <th>Req</th>
+  <th>Notes</th>
+  <th>SmartDeviceLink Ver Available</th>
+  </tr>
+  <tr>
+  <td>buttonName</td>
+  <td>ButtonName</td>
+  <td>Name of the button which triggered this event</td>
+  <td></td>
+  <td></td>
+  <td>SmartDeviceLink 1.0</td>
+  </tr>
+  <tr>
+  <td>buttonEventMode</td>
+  <td>ButtonEventMode</td>
+  <td>Indicats button was depressed (DOWN) or released (UP)</td>
+  <td></td>
+  <td></td>
+  <td>SmartDeviceLink 1.0</td>
+  </tr>
+  <tr>
+  <td>customButtonID</td>
+  <td>Integer</td>
+  <td>If ButtonName is CUSTOM_BUTTON", this references the integer ID passed
+  by a custom button. (e.g. softButton ID)</td>
+  <td>N</td>
+  <td>Minvalue=0 Maxvalue=65536</td>
+  <td>SmartDeviceLink 2.0</td>
+  </tr>
+  </table>
+###Related Operations###
+
+* SubscribeButton
+* UnsubscribeButton
+
+###Example Function Call###
+
+```java
+	@Override
+	public void onOnButtonEvent(OnButtonEvent notification) {
+		if (notification.getButtonEventMode() == BUTTONDOWN ) {
+			if (notification.getButtonName() == SEEKRIGHT) {
+				_audioDetails.skipAudioPlayer();
+			}
+		}
+		}
+```
