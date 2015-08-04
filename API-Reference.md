@@ -2498,7 +2498,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Response###
 
-Non-default Result Codes:
+####Non-default Result Codes:
 	- SUCCESS
 	- INVALID_DATA
 	- OUT_OF_MEMORY
@@ -2549,16 +2549,17 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 ###Response###
 
 ###Non-default Result Codes:###
-	- SUCCESS
-	- INVALID_DATA
-	- OUT_OF_MEMORY
-	- TOO_MANY_PENDING_REQUESTS
-	- APPLICATION_NOT_REGISTERED
-	- GENERIC_ERROR
-	- REJECTED  
-	- DISALLOWED
-	- USER_DISALLOWED
- 	- TRUNCATED_DATA
+
+* SUCCESS
+* INVALID_DATA
+* OUT_OF_MEMORY
+* TOO_MANY_PENDING_REQUESTS
+* APPLICATION_NOT_REGISTERED
+* GENERIC_ERROR
+* REJECTED  
+* DISALLOWED
+* USER_DISALLOWED
+* TRUNCATED_DATA
 
 ###ScrollableMessage###
 
@@ -2887,7 +2888,6 @@ Not supported on first generation SDL vehicles.
 
 
 ###Request###
-
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
