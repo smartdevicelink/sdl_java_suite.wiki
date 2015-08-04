@@ -2464,7 +2464,6 @@ Non-periodic vehicle data read request. This is an RPC to get diagnostics data f
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 ###Request###
-
  <table border="1" rules="all">
   		<tr>
   			<th>Param Name</th>
@@ -2498,6 +2497,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   			<td></td>
   			<td>SmartDeviceLink 2.0</td>
   		</tr>
+
    </table>
 
 ###Response###
