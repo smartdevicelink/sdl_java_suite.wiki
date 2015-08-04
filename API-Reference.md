@@ -2672,13 +2672,13 @@ HMILevel needs to be FULL.
   			<td>Maxlength=500</td>
   			<td>SmartDeviceLink 2.0</td>
   		</tr>
-      
+
   		<tr>
   			<td>sliderFooter</td>
   			<td>Integer</td>
-  			<td>Text footer to display (meant to display min/max threshold descriptors).<br> For a static text footer, only one footer string shall be provided in the array. For a dynamic text footer, the number of footer text string in the array must match the numTicks value.For a dynamic text footer, text array string should correlate with potential slider position index.If omitted on supported displays, no footer text shall be displayed.</td>
+  			<td>Text footer to display (meant to display min/max threshold descriptors).For a static text footer, only one footer string shall be provided in the array. For a dynamic text footer, the number of footer text string in the array must match the numTicks value.For a dynamic text footer, text array string should correlate with potential slider position index.If omitted on supported displays, no footer text shall be displayed.</td>
                   <td>N</td>
-  			<td>Maxlength=500<br>Minvalue=1<br> Maxvalue=26</td>
+  			<td>Maxlength=500 Minvalue=1 Maxvalue=26</td>
   			<td>SmartDeviceLink 2.0</td>
   		</tr>
 
