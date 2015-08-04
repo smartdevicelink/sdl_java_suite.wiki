@@ -2635,6 +2635,7 @@ Creates a full screen or pop-up overlay (depending on platform) with a single us
 HMILevel needs to be FULL.
 
 ###Request###
+
  <table border="1" rules="all">
   		<tr>
   			<th>Param Name</th>
@@ -2644,6 +2645,7 @@ HMILevel needs to be FULL.
   			<th>Notes</th>
   			<th>Version Available</th>
   		</tr>
+
   		<tr>
   			<td>numTicks</td>
   			<td>Integer</td>
@@ -2661,6 +2663,7 @@ HMILevel needs to be FULL.
   			<td>Minvalue=1<br>Maxvalue=26</td>
   			<td>SmartDeviceLink 2.0</td>
   		</tr>
+
   		<tr>
   			<td>sliderHeader</td>
   			<td>String</td>
@@ -2669,6 +2672,7 @@ HMILevel needs to be FULL.
   			<td>Maxlength=500</td>
   			<td>SmartDeviceLink 2.0</td>
   		</tr>
+      
   		<tr>
   			<td>sliderFooter</td>
   			<td>Integer</td>
@@ -2686,6 +2690,7 @@ HMILevel needs to be FULL.
   			<td>Minvalue=0<br>Maxvalue=65535<br>Defvalue= 10000</td>
   			<td>SmartDeviceLink 2.0</td>
   		</tr>
+
    </table>
 
 ###Response###
