@@ -1,6 +1,6 @@
-###RPC Index###
+#### RPC Index ###
 
-##AddCommand##
+### AddCommand ###
 
 Adds a Command to the application's Command Menu.
 A Command will be added to the end of the list of elements in the Command Menu under the following conditions:
@@ -35,10 +35,10 @@ There are a few other noteworthy consequences of MenuParams for a given command:
 - Commands that do not have vrCommands associated with them will not be accessible by voice commands (when the user hits push-to-talk).
 - Commands that do not have menuParams associated with them will not be accessible through the HMI application menu
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-##Request##
+## Request ##
 
 <b>Parameter List</b>
 <table border="1" rules="all">
@@ -84,7 +84,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
  </tr>
 </table>
 
-###Response###
+### Response ###
 
 Indicates that the corresponding request has failed or succeeded, if the response returns with a SUCCESS result code, this means a command was added to the Command Menu successfully.
 
@@ -102,25 +102,25 @@ Non-default Result Codes:
     - UNSUPPORTED_RESOURCE
     - DISALLOWED
 
-###Related Operations###
+### Related Operations ###
 - DeleteCommand
 - AddSubMenu
 - DeleteSubMenu
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 commandReq = RPCRequestFactory.buildAddCommand(100, "Skip", new Vector<String>(Arrays.asList(new String[] {"Skip"})), autoIncCorrID++);
 _sdlProxy.sendRPCRequest(commandReq);
 ```
-###AddSubMenu###
-Adds a SubMenu to the Command Menu (See the Programming Guide for a discussion of Command Menu). A SubMenu can only be added to the Top Level Menu (i.e. a SubMenu cannot be added to a SubMenu), and may only contain commands as children.
+### AddSubMenu ###
+Adds a SubMenu to the Command Menu  A SubMenu can only be added to the Top Level Menu (i.e. a SubMenu cannot be added to a SubMenu), and may only contain commands as children.
 For a discussion of conflict with user-initiated interaction, see AddCommand.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <b>Parameter List</b>
 <table border="1" rules="all">
@@ -158,11 +158,11 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
    </tr>
 </table>
 
-###Response###
+### Response ###
 
 Indicates that the corresponding request either failed or succeeded. If the response returns with a SUCCESS result code, this means the SubMenu was added to the Command Menu successfully
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
     - SUCCESS
     - INVALID_DATA
@@ -178,24 +178,25 @@ Related Operations
 - DeleteSubMenu
 - AddCommand
 - DeleteCommand
-###Example Function Call###
+
+### Example Function Call ###
 ```java
 RPCMessage req;
 req = RPCRequestFactory.buildAddSubMenu(menuID, menuName,autoIncCorrID++);
 _sdlProxy.sendRPCRequest(req);
 ```
-###DeleteSubMenu###
+### DeleteSubMenu ###
 
 Deletes a submenu from the Command Menu.
 
 For a discussion of conflict with user-initiated interaction, see AddCommand.
 
 When an app deletes a submenu that has child commands, those child commands are also deleted.
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 <b>Parameter List</b>
 <table border="1" rules="all">
    <tr>
@@ -216,9 +217,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
    </tr>
 </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 * SUCCESS
 * INVALID_DATA
@@ -230,29 +231,29 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 * INVALID_ID
 * IN_USE
 
-###Related Operations###
+### Related Operations ###
 
 * AddCommand
 * AddSubMenu
 * DeleteCommand
 
-###Example Function Call###
+### Example Function Call ###
 
 ```java
 RPCMessage req;
 req = RPCRequestFactory.buildDeleteSubMenu(menuID, autoIncCorrID++);
 _sdlProxy.sendRPCRequest(req);
 ```
-###DeleteCommand###
+### DeleteCommand ###
 
 Removes a command from the Command Menu
 
 For a discussion of conflict with user-initiated interaction, see AddCommand.
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 <b>Parameter List</b>
 <table border="1" rules="all">
    <tr>
@@ -273,10 +274,10 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
    </tr>
 </table>
 
-###Response###
+### Response ###
 Indicates that the corresponding request either failed or succeeded. If the response returns with a SUCCESS result code, this means a command was removed from the Command Menu successfully.
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 - SUCCESS
 - INVALID_DATA
 - OUT_OF_MEMORY
@@ -287,19 +288,19 @@ Indicates that the corresponding request either failed or succeeded. If the resp
 - INVALID_ID
 - IN_USE
 
-###Related Operations###
+### Related Operations ###
 
 - AddCommand
 - AddSubMenu
 - DeleteSubMenu
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 DeleteCommand req;
 req = RPCRequestFactory.buildDeleteCommand(commandID, autoIncCorrID++);
 _sdlProxy.sendRPCRequest(req);
 ```
-###Alert###
+### Alert ###
 
 Provides information to the user using either TTS, the Display or both and can include a system-generated alert tone.
 
@@ -314,12 +315,12 @@ Provides information to the user using either TTS, the Display or both and can i
 - alertText3
 -	ttsChunks
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL or LIMITED.
 
 If the app has been granted function group Notification the HMILevel can also be BACKGROUND
-###Request###
+### Request ###
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -334,7 +335,7 @@ If the app has been granted function group Notification the HMILevel can also be
   			<td>String</td>
  			<td>Text to be displayed in the first field of the display during the Alert. </td>
                   <td>N</td>
- 			<td>•	Length is limited to what is indicated in RegisterAppInterface response. • If omitted, top display line will be cleared. Text is always centered</td>
+ 			<td> Length is limited to what is indicated in RegisterAppInterface response. If omitted, top display line will be cleared. Text is always centered</td>
   			<td>SmartDeviceLink 1.0</td>
   		</tr>
  		<tr>
@@ -342,7 +343,7 @@ If the app has been granted function group Notification the HMILevel can also be
   			<td>String</td>
   			<td>Text to be displayed in the second field of the display during the Alert. </td>
                   <td>N</td>
-  			<td>•	Only permitted if HMI supports a second display line.•<br>	Length is limited to what is indicated in RegisterAppInterface response. •<br>	If omitted, second display line will be cleared.  </td>
+  			<td> Only permitted if HMI supports a second display line.<br>	Length is limited to what is indicated in RegisterAppInterface response. <br>	If omitted, second display line will be cleared.  </td>
   			<td>SmartDeviceLink 1.0</td>
   		</tr>
   		<tr>
@@ -366,7 +367,7 @@ If the app has been granted function group Notification the HMILevel can also be
   			<td>Integer</td>
   			<td>The duration of the displayed portion of the alert, in milliseconds.<br> After this amount of time has passed, the display fields<br> alertText1 and alertText2 will revert to what was displayed in those fields before the alert began.</td>
                   <td>N</td>
-  			<td>Min Value: 3000 <br> Max Value: 10000<br>•	If omitted, the default is 5000 milliseconds</td>
+  			<td>Min Value: 3000 <br> Max Value: 10000<br> If omitted, the default is 5000 milliseconds</td>
   			<td>SmartDeviceLink 1.0</td>
   		</tr>
   		<tr>
@@ -398,7 +399,7 @@ If the app has been granted function group Notification the HMILevel can also be
 ### Response###
 
 If a resultCode of "SUCCESS" is returned, the request was accepted by SDL. By the time the corresponding response is received, the Alert will have completed.
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 	- SUCCESS
 	- INVALID_DATA
 	- OUT_OF_MEMORY
@@ -431,28 +432,28 @@ If a resultCode of "SUCCESS" is returned, the request was accepted by SDL. By th
     		</tr>  
     </table>
 
-###Related Operations###
+### Related Operations ###
 Show
 
 Speak
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 Alert req;
 req = RPCRequestFactory.buildAlert(ttsText, _mainInstance.logTag, alertText2, playTone, duration, autoIncCorrID++);
 _sdlProxy.sendRPCRequest(req);
 ```
-###CreateInteractionChoiceSet###
+### CreateInteractionChoiceSet ###
 
 Creates a Choice Set which can be used in subsequent PerformInteraction Operations.
 
 A Choice Set is a list of commands (menu or voice) that can be used in certain operations to gain input from the user. Multiple Choices with the same id can be added to SDL from one application.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
  <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -501,23 +502,23 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
     - DUPLICATE_NAME
     - UNSUPPORTED_RESOURCE
 
-###Related Operations###
+### Related Operations ###
 DeleteInteractionChoiceSet
 PerformInteraction
-###Example Function Call###
+### Example Function Call ###
 
 ```java
 RPCMessage req;
 req = RPCRequestFactory.buildCreateInteractionChoiceSet(_choiceSet, choiceSetID, autoIncCorrID++);
 _sdlProxy.sendRPCRequest(req);
 ```
-###DeleteInteractionChoiceSet###
+### DeleteInteractionChoiceSet ###
 Deletes an existing Choice Set identified by the parameter interactionChoiceSetID. If the specified interactionChoiceSetID is currently in use by an active PerformInteraction, this call to delete the Choice Set will fail returning an IN_USE resultCode.
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -537,11 +538,11 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
-####Response###
+#### Response ###
 
  If a resultCode of "SUCCESS" is returned, the requested choice set has been created and can now be referenced by the application using the value of interactionChoiceSetID provided by the application.
 
-####Non-default Result Codes:####
+#### Non-default Result Codes: ####
 
     - SUCCESS
     - INVALID_DATA
@@ -553,18 +554,18 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
     - INVALID_ID
     - IN_USE  
 
-###Related Operations###
+### Related Operations ###
 CreateInteractionChoiceSet
 
 PerformInteraction
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 RPCMessage req;
 req = RPCRequestFactory.buildDeleteInteractionChoiceSet(choiceSetID, autoIncCorrID++);
 	_sdlProxy.sendRPCRequest(req);
 ```
-####RegisterAppInterface####
+#### RegisterAppInterface ####
 Registers the application's interface with SDL, declaring properties of the registration, including the messaging interface version, the app name, etc. The mobile application must establish its interface registration with SDL before any other interaction with SDL can take place. The registration lasts until it is terminated either by the application calling the UnregisterAppInterface method, or by SDL sending an OnAppInterfaceUnregistered notification, or by loss of the underlying transport connection, or closing of the underlying message transmission protocol RPC session.
 
 Until the application receives its first OnHMIStatus Notification, its HMI Status is assumed to be: HMILevel=NONE, AudioStreamingState=NOT_AUDIBLE, SystemContext=MAIN.
@@ -588,11 +589,11 @@ If the application intends to stream audio it is important to indicate so via th
 
 There is no time limit for how long the autoActivateID is "valid" (i.e. would confer focus and opt-in)
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel is not defined before registering.
 
-###Request####
+### Request ####
 <table border="1" rules="all">
 		<tr>
   			<th>Name</th>
@@ -700,12 +701,12 @@ HMILevel is not defined before registering.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 The response message contains essential information about the SDL system that the request was sent to. This information can be used by an application to alter functionality depending on which type of SDL system it is running on. For instance, an application can use the displayCapabilities parameter to see whether the SDL HMI offers a touch screen, a two-line display, or a one-line display.
 
 The application could then use that information to make sure that the text written to the screen is readable for the given platform. If a resultCode other than SUCCESS is received, the application will have to send one or more RegisterAppInterface Requests until one has a result code of SUCCESS; otherwise, the application is not permitted to send any other Requests.
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 	- SUCCESS
 	- INVALID_DATA
 	- OUT_OF_MEMORY
@@ -717,28 +718,28 @@ The application could then use that information to make sure that the text writt
 	- UNSUPPORTED_VERSION
 	- WRONG_LANGUAGE
 	- DISALLOWED
-###Related Operations###
+### Related Operations ###
 UnregisterAppInterface
 
 OnAppInterfaceUnregistered
-###Example Function Call###
+### Example Function Call ###
 ```java
 
 RegisterAppInterface req;
 req = RPCRequestFactory.buildRegisterAppInterface(_mainInstance.logTag, false, null);
 	_sdlProxy.sendRPCRequest(req);
   ```
-###UnregisterAppInterface###
+### UnregisterAppInterface ###
 Terminates an application's interface registration. This causes SDL to dispose of all resources associated with the application's interface registration (e.g. Command Menu items, Choice Sets, button subscriptions, etc.).
 
 After the UnregisterAppInterface operation is performed, no other operations can be performed until a new app interface registration is established by calling RegisterAppInterface.
 
 This operation will fail if no interface registration is currently in effect (i.e. no RegisterAppInterface operation was performed prior to this call).
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel can be FULL, LIMITED, BACKGROUND or NONE.
-###Request###
+### Request ###
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -942,10 +943,10 @@ HMILevel can be FULL, LIMITED, BACKGROUND or NONE.
   		</tr>
   </table>
 
-###Response###
+### Response ###
 Once this response is received, no other Operations will be accepted by SDL and no Notifications will be sent by SDL.
 
-####Non-default Result Codes:####
+#### Non-default Result Codes: ####
 
     - SUCCESS
 	- INVALID_DATA
@@ -955,19 +956,19 @@ Once this response is received, no other Operations will be accepted by SDL and 
 	- GENERIC_ERROR
 
 
-###Related Operations###
+### Related Operations ###
 
 RegisterAppInterface
 
 OnAppInterfaceUnregistered
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 RPCMessage req;
 	req = RPCRequestFactory.buildUnregisterAppInterface(autoIncCorrID++);
 	_sdlProxy.sendRPCRequest(req);
 ```
-###Speak###
+### Speak ###
 Speaks a phrase over the vehicle’s audio system using SDL's TTS (text-to-speech) engine. The provided text to be spoken can be simply a text phrase, or it can consist of phoneme specifications to direct SDL's TTS engine to speak a "speech-sculpted" phrase.
 
 Receipt of the Response indicates the completion of the Speak operation, regardless of how the Speak operation may have completed (i.e. successfully, interrupted, terminated, etc.).
@@ -984,7 +985,7 @@ Requesting a PerformInteraction operation while the application has a Speak oper
 
 **Note:** Total character limit depends on platform. Chunks are limited to 500 characters; however, you can have multiple TTS chunks.  This could vary according to the VCA.  
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 HMILevel:FULL, Limited
 
 AudioStreamingState:Any
@@ -995,7 +996,7 @@ SystemContext:MAIN, MENU, VR
 
 Note: When both Alert and Speak are queued during MENU or VR, they are "played" back in the order in which they were queued, with all existing rules for "collisions" still in effect.
 
-###Request###
+### Request ###
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -1015,11 +1016,11 @@ Note: When both Alert and Speak are queued during MENU or VR, they are "played" 
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
 This Response notifies the application of the completion, interruption, or failure of a Speak Request.
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
     - SUCCESS
     - INVALID_DATA
@@ -1030,27 +1031,27 @@ This Response notifies the application of the completion, interruption, or failu
 	- REJECTED
 	- DISALLOWED
 	- ABORTED
-###Related Operations###
+### Related Operations ###
 Alert
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 Speak req;
 	req = RPCRequestFactory.buildSpeak(ttsText, autoCorrIncID++);
 _sdlProxy.sendRPCRequest(req);
 ```
-###ResetGlobalProperties###
+### ResetGlobalProperties ###
 Resets the passed global properties to their default values as defined by SDL
 
 The HELPPROMPT global property default value is generated by SDL consists of the first vrCommand of each Command Menu item defined at the moment PTT is pressed.
 
 The TIMEOUTPROMPT global property default value is the same as the HELPPROMPT global property default value.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <b>Parameter List</b>
  <table border="1" rules="all">
@@ -1072,11 +1073,11 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
  		</tr>
   </table>
 
-###Response###
+### Response ###
 
 Indicates whether the Global Properties were successfully set to their default values.
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 * SUCCESS
 * INVALID_DATA
@@ -1087,11 +1088,11 @@ Indicates whether the Global Properties were successfully set to their default v
 * REJECTED
 * DISALLOWED
 
-###Related Operations###
+### Related Operations ###
 
 * SetGlobalProperties
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 ResetGlobalProperties req = new ResetGlobalProperties();
 	req.setCorrelationID(autoIncCorrID++);
@@ -1101,15 +1102,15 @@ ResetGlobalProperties req = new ResetGlobalProperties();
 _sdlProxy.sendRPCRequest(req);
 ```
 
-###SetGlobalProperties###
+### SetGlobalProperties ###
 
 Sets value(s) for the specified global property(ies).
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -1180,11 +1181,11 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 **Note**   Your application shall send a SetGlobalProperties to establish an advanced help prompt before sending any voice commands.
 
-###Response###
+### Response ###
 
  Indicates whether the requested Global Properties were successfully set.
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 * SUCCESS
 *  INVALID_DATA
@@ -1195,7 +1196,7 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 * REJECTED  
 * DISALLOWED
 
-###Related Operations###
+### Related Operations ###
 
 * ResetGlobalProperties
 * Example Function Call
@@ -1205,14 +1206,14 @@ req = RPCRequestFactory.buildSetGlobalProperties (helpText, timeoutText, autoInc
 _sdlProxy.sendRPCRequest(req);
 ```
 
-###SetMediaClockTimer###
+### SetMediaClockTimer ###
 
 Sets the media clock/timer value and the update method (e.g. count-up, countdown, etc.).
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
  <table border="1" rules="all">
   		<tr>
   			<th>Param Name</th>
@@ -1252,9 +1253,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 * SUCCESS
 * INVALID_DATA
@@ -1265,13 +1266,13 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 *  REJECTED
 *  IGNORED
 
-###Example Function Calls###
+### Example Function Calls ###
 ```java
 RPCMessage req;
 req = RPCRequestFactory.buildSetMediaClockTimer (0,15,30, updateMode, autoIncCorrID++);
 	_sdlProxy.sendRPCRequest(req);
 ```
-###Show###
+### Show ###
 
 Updates the application's display text area, regardless of whether or not this text area is visible to the user at the time of the request. The application's display text area remains unchanged until updated by subsequent calls to Show.
 
@@ -1279,11 +1280,11 @@ The content of the application's display text area is visible to the user when t
 
 The Show operation cannot be used to create an animated scrolling screen. To avoid distracting the driver, Show commands cannot be issued more than once every 4 seconds. Requests made more frequently than this will be rejected.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
  <table border="1" rules="all">
   		<tr>
   			<th>Param Name</th>
@@ -1392,9 +1393,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
    </table>
 
-###Response###
+### Response ###
 
-####Non-default Result Codes:###
+#### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -1407,19 +1408,19 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- UNSUPPORTED_RESOURCE
 	- ABORTED
 
-###Related Operations###
+### Related Operations ###
 
 * Alert
 * SetMediaClockTimer
 
-###Example Function Call###
+### Example Function Call ###
 ```java
 Show req;
 req = RPCRequestFactory.buildShow(mainText1, mainText2, null, mediaClock, mediaTrack, alignment, autoIncCorrID++);
 _syncProxy.sendRPCRequest(req);
 ```
 
-###SubscribeButton###
+### SubscribeButton ###
 
 Establishes a subscription to button notifications for HMI buttons. Buttons are not necessarily physical buttons, but can also be "soft" buttons on a touch screen, depending on the display in the vehicle. Once subscribed to a particular button, an application will receive both OnButtonEvent and OnButtonPress notifications whenever that button is pressed. The application may also unsubscribe from notifications for a button by invoking the UnsubscribeButton operation.
 
@@ -1438,11 +1439,11 @@ For long presses:
 *	OnButtonPress (ButtonPressMode = LONG)
 *	OnButtonEvent (ButtonEventMode = BUTTONUP)
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -1463,9 +1464,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes:###
 	- SUCCESS
 	- INVALID_DATA
 	- OUT_OF_MEMORY
@@ -1476,11 +1477,11 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- IGNORED
 	- REJECTED
 
-###Related Operations###
+### Related Operations ###
 
 * UnsubscribeButton
 
-###Example Function Call###
+### Example Function Call ###
 
 ```java
 SubscribeButton buttonReq;
@@ -1488,18 +1489,18 @@ SubscribeButton buttonReq;
 _sdlProxy.sendRPCRequest(buttonReq);
 ```
 
-###UnSubscribeButton###
+### UnSubscribeButton ###
 
 Deletes a subscription to button notifications for the specified button. For more information about button subscriptions, see SubscribeButton.
 
 Application can unsubscribe from a button that is currently being pressed (i.e. has not yet been released), but app will not get button event.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -1520,9 +1521,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
-####Response####
+#### Response ####
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -1534,26 +1535,26 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- IGNORED
 	- REJECTED
 
-###Related Operations###
+### Related Operations ###
 
 * SubscribeButton
 
-###Example Function Call###
+### Example Function Call ###
 
 ```java
 RPCMessage req;
 	req = RPCRequestFactory.buildUnsubscribeButton(ButtonName.OK, autoIncCorrID++);
 	_sdlProxy.sendRPCRequest(req);
 ```
-###PerformInteraction###
+### PerformInteraction ###
 
 Performs an application-initiated interaction in which the user can select a Choice from among the specified Choice Sets. For instance, an application may use a PerformInteraction to ask a user to say the name of a song to play. The user's response is only valid if it appears in the specified Choice Sets and is recognized by SDL.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL.
 
-###Request###
+### Request ###
 
   <table border="1" rules="all">
   		<tr>
@@ -1638,13 +1639,13 @@ HMILevel needs to be FULL.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
 Indicates that interaction is complete, or was rejected.
 An interaction can complete when the user selects a choice, or when the interaction times out (no user selection was made), or when the interaction was interrupted by the user (pressing PTT or Menu button), or by system events (e.g. phone call), etc.
 This is sent to the mobile application after the user makes a choice from the PerformInteraction Request; or if the user fails to make a selection and the Request times out. Two additional parameters, cmdID and triggerSource, are provided with this Response. The cmdID parameter represents the ID of the Choice in the InteractionChoices that was selected by the user. The triggerSource parameter indicates where said Choice selection came from (either Menu or VR).
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -1660,27 +1661,27 @@ This is sent to the mobile application after the user makes a choice from the Pe
 	- UNSUPPORTED_RESOURCE
 	- WARNINGS
 
-###Related Operations##
+### Related Operations ###
 
 * CreateInteractionChoiceSet
 * DeleteInteractionChoiceSet
 
-###Example Function Call###
+### Example Function Call ###
 
 ```java
 RPCMessage req;
 req = RPCRequestFactory.buildPerformInteraction(initPrompt, displayText, interactionChoiceSetIDList, helpPrompt, timeoutPrompt, interactionMode, timeout, autoIncCorrID++);
 _sdlProxy.sendRPCRequest(req);
 ```
-###PerformAudioPassThru###
+### PerformAudioPassThru ###
 
 This will open an audio pass thru session. By doing so the app can receive audio data through the vehicle’s microphone.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL or LIMITED.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -1749,9 +1750,9 @@ HMILevel needs to be FULL or LIMITED.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -1764,25 +1765,25 @@ HMILevel needs to be FULL or LIMITED.
 	- ABORTED
 	- RETRY
 
-###Related Operations###
+### Related Operations ###
 
 * EndAudioPassThru
 
-###EndAudioPassThru###
+### EndAudioPassThru ###
 
 When this request is invoked, the audio capture stops
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL or LIMITED.
 
-###Request###
+### Request ###
 
 No parameters.
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -1793,21 +1794,21 @@ No parameters.
 	- REJECTED
 	- DISALLOWED  
 
-###Related Operations###
+### Related Operations ###
 
 PerformAudioPassThru
 
-###SubscribeVehicleData###
+### SubscribeVehicleData ###
 
 Subscribes for specific published vehicle data items. The data will be only sent, if it has changed.
 The application will be notified by the onVehicleData notification whenever new data is available. The update rate is very much dependent on sensors, vehicle architecture and vehicle type. Be also prepared for the situation that a signal is not available on a vehicle.
 To unsubscribe the notifications, use unsubscribe with the same subscriptionType.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -2012,9 +2013,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- WARNINGS
@@ -2027,15 +2028,15 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- DISALLOWED
 	- USER_DISALLOWED
 
-###UnsubscribeVehicleData###
+### UnsubscribeVehicleData ###
 
 This function is used to unsubscribe the notifications from the subscribeVehicleData function.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -2240,9 +2241,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- WARNINGS
@@ -2254,20 +2255,20 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- IGNORED
 	- DISALLOWED
 
-###Related Operations###
+### Related Operations ###
 
 * SubscribeVehicleData
 * GetVehicleData
 
-###GetVehicleData###
+### GetVehicleData ###
 
 Non-periodic vehicle data read request.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
  <table border="1" rules="all">
   		<tr>
@@ -2440,9 +2441,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 -	SUCCESS
 -	INVALID_DATA
@@ -2459,11 +2460,11 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
 Non-periodic vehicle data read request. This is an RPC to get diagnostics data from certain vehicle modules. DIDs of a certain module might differ from vehicle type to vehicle type.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -2501,9 +2502,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
    </table>
 
 
-###Response###
+### Response ###
 
-####Non-default Result Codes:
+### Non-default Result Codes: ###
 	- SUCCESS
 	- INVALID_DATA
 	- OUT_OF_MEMORY
@@ -2515,14 +2516,14 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 	- USER_DISALLOWED
 	- TRUNCATED_DATA
 
-###GetDTCs###
+### GetDTCs ###
 
 This RPC allows you to request diagnostic module trouble codes from a vehicle module.
 HMI Status Requirements
 
 HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 
-###Request###
+### Request ###
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -2550,9 +2551,9 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 * SUCCESS
 * INVALID_DATA
@@ -2565,15 +2566,15 @@ HMILevel needs to be FULL, LIMITED, or BACKGROUND.
 * USER_DISALLOWED
 * TRUNCATED_DATA
 
-###ScrollableMessage###
+### ScrollableMessage ###
 
 Creates a full screen overlay containing a large block of formatted text that can be scrolled with up to 8 SoftButtons defined.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL.
 
-###Request###
+### Request ###
 
  <table border="1" rules="all">
  		<tr>
@@ -2610,9 +2611,9 @@ HMILevel needs to be FULL.
  		</tr>
   </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -2626,23 +2627,23 @@ HMILevel needs to be FULL.
 	- REJECTED
 	- ABORTED
 
-###Slider###
+### Slider ###
 
 Creates a full screen or pop-up overlay (depending on platform) with a single user controlled slider.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel needs to be FULL.
 
-###Request###
+### Request ###
 TODO
 
 
 
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 *  SAVED
 *  INVALID_DATA
 *  OUT_OF_MEMORY
@@ -2655,15 +2656,15 @@ TODO
 *  ABORTED
 * TIMED_OUT
 
-###ChangeRegistration###
+### ChangeRegistration ###
 
 If the app recognizes during the app registration that the SDL HMI language (voice/TTS and/or display) does not match the app language, the app will be able (but does not need) to change this registration with changeRegistration prior to app being brought into focus.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 HMILevel any.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -2725,9 +2726,9 @@ HMILevel any.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -2738,23 +2739,23 @@ HMILevel any.
 	- REJECTED  
 	- DISALLOWED
 
-###Related Operations###
+### Related Operations ###
 
 * RegisterAppInterface
 
-###GenericResponse###
+### GenericResponse ###
 
 Generic Response is sent, when the name of a received msg cannot be retrieved. Only used in case of an error. Currently, only resultCode INVALID_DATA is used.
 
-###Related Operations###
+### Related Operations ###
 
 All functions.
 
-###PutFile###
+### PutFile ###
 
 Used to push a binary data onto the SDL module from a mobile device, such as icons and album art.
 
-###Request###
+### Request ###
 
  <table border="1" rules="all">
   		<tr>
@@ -2815,11 +2816,11 @@ Used to push a binary data onto the SDL module from a mobile device, such as ico
  		</tr>
    </table>
 
-###Response###
+### Response ###
 
 Response is sent, when the file data was copied (success case). Or when an error occurred.
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 * SUCCESS
 * INVALID_DATA
@@ -2829,20 +2830,20 @@ Response is sent, when the file data was copied (success case). Or when an error
 * GENERIC_ERROR
 * REJECTED
 
-###Related Operations###
+### Related Operations ###
 
 * DeleteFile
 * ListFiles
 
-###DeleteFile###
+### DeleteFile ###
 
 Used to delete a file resident on the SDL module in the app's local cache.
 Not supported on first generation SDL vehicles.
 
-###HMI Status Requirements###
+### HMI Status Requirements ###
 
 
-###Request###
+### Request ###
 <table border="1" rules="all">
   		<tr>
   			<th>Name</th>
@@ -2862,9 +2863,9 @@ Not supported on first generation SDL vehicles.
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 * SUCCESS
 * INVALID_DATA
@@ -2874,25 +2875,25 @@ Not supported on first generation SDL vehicles.
 * GENERIC_ERROR
 * REJECTED
 
-###Related Operations###
+### Related Operations ###
 
 * PutFile
 * ListFiles
 
-###ListFiles###
+### ListFiles ###
 
 Requests the current list of resident filenames for the registered app.
 
-###Request###
+### Request ###
 
 No parameters.
 
-####Response###
+#### Response ###
 
 Returns the current list of resident filenames for the registered app along with the current space available.
 
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -2902,11 +2903,11 @@ Returns the current list of resident filenames for the registered app along with
 	- GENERIC_ERROR
 	- REJECTED
 
-###SetAppIcon###
+### SetAppIcon ###
 
 Used to set existing local file on SDL as the app's icon. Not supported on first generation SDL vehicles.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -2927,9 +2928,9 @@ Used to set existing local file on SDL as the app's icon. Not supported on first
   		</tr>
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -2939,11 +2940,11 @@ Used to set existing local file on SDL as the app's icon. Not supported on first
 	- GENERIC_ERROR
 	- REJECTED
 
-###SetDisplayLayout###
+### SetDisplayLayout ###
 
 Used to set an alternate display layout. If not sent, default screen for given platform will be shown.
 
-###Request###
+### Request ###
 
 <table border="1" rules="all">
   		<tr>
@@ -2965,9 +2966,9 @@ Used to set an alternate display layout. If not sent, default screen for given p
 
    </table>
 
-###Response###
+### Response ###
 
-###Non-default Result Codes:###
+### Non-default Result Codes: ###
 
 	- SUCCESS
 	- INVALID_DATA
@@ -2977,13 +2978,13 @@ Used to set an alternate display layout. If not sent, default screen for given p
 	- GENERIC_ERROR
 	- REJECTED
 
-###Notifications###
+### Notifications ###
 
 Notifications indicate to the application that an event has happened on SDL. These events include things such as: the user pressing a button, user-initiated interactions completing, a change in HMILevel or AudioStreamingState, etc. The notification indicates that the event has occurred, and provides data associated with that event (e.g. an interaction selection, button name, etc.).
 The HMI Status Requirements section for each notification indicates under which HMI Status conditions the notification can be received.
 Notifications do not contain a correlationID because a notification does not correlate to any specific request.
 
-###OnButtonEvent###
+### OnButtonEvent ###
 
 Notifies application that user has depressed or released a button to which the application has subscribed.
 Further information about button events and button-presses can be found at SubscribeButton.
