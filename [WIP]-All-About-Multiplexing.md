@@ -101,7 +101,7 @@ It is required that every app have their own implementation of the router servic
     ```XML
      <service android:name=".sdl.SdlRouterService" 
          android:exported="true"
-         android:process="com.smartDeviceLink.router"
+         android:process="com.smartdevicelink.router"
      />
     ```
 We put the attribute to be in its own process so that if an app crashes or exits abruptly by killing it's own process, other apps will still maintain their connection to the head-unit.
