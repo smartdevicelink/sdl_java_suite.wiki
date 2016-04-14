@@ -14,6 +14,12 @@ Table of Contents
 
 In this diagram we see how each app will talk with the router service. After an app is registered with the router service, the router service will map them to their requested sessions. Apps can send data to the head unit by sending byte arrays as an extra in intents addressed to the router service. When the router service receives bytes, it puts them through a packet state machine (seen in the next figure) and it find the correct app address for the corresponding session in the packet. It then sends the formed packet as an extra in an intent addressed to the correct app. For a developer, this all happens in the background and there is no reason for them to worry about it.
 
+##Determing Which Packets Have Priority
+
+
+The router service only contains a single RFCOMM channel connection to the head unit which means it is only able send a serial line of bytes that form complete packets. The service therefore gives each packet a weight or priority based on the original timestamp of packet's request and size. It will favor packets that are small or have been waiting the longest to increase the overall average latency. Each app keeps a serial queue of packets that it wishes to send out to avoid them arriving out-of-order. The router service is notified when there is a new packet in any queue awaiting being wrote out. After the packet is sent, the router service will query all the apps for the packet in the front of their respective queues. It compares the priority of each of these packets and sends out the one with the highest value. It repeats this process until no packets are left to send and awaits to be notified again.
+
+
 ##Determining Where Packets Should Go
 
 ![How packets get to apps](http://i.imgur.com/9A9RRM4.png)
