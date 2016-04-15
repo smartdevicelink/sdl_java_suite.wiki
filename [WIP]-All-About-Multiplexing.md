@@ -14,7 +14,7 @@ Table of Contents
 
 In this diagram we see how each app will talk with the router service. After an app is registered with the router service, the router service will map them to their requested sessions. Apps can send data to the head unit by sending byte arrays as an extra in intents addressed to the router service. When the router service receives bytes, it puts them through a packet state machine (seen in the next figure) and it find the correct app binding for the corresponding session in the packet. It then sends the formed packet as part of a bundle in a message sent through the binding of the correct app. For a developer, this all happens in the background and there is no reason for them to worry about it.
 
-##Determing Which Packets Have Priority
+##Determining Which Packets Have Priority
 
 ![How packets are wrote out](http://i.imgur.com/DqWZQGB.png)
 
