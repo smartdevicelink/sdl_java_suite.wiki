@@ -23,7 +23,7 @@ The router service only contains a single RFCOMM channel connection to the head 
 
 ##Determining Where Packets Should Go
 
-![How packets get to apps](http://i.imgur.com/9A9RRM4.png)
+![How packets get to apps](http://i.imgur.com/iozZg8C.png)
 
 The diagram shows the start to finish of the router's read-and-pass system. The router service is responsible for reading in data from the head unit. The router service reads in one byte at a time. It then processes that through a packet state machine. If a valid packet is formed, it will attempt to find an app for the session id contained in the packet. If there is no app mapped to that session id, it will check to see if that packet is a start session ACK. If it is, it will see if there are any open requests for a session for any app. If it finds one, it will send the packet to that app and create a mapping between that session id and that app. If it fails at any point during these last three checks it will throw away the packet. The only special case that is created is when a packet is a v1 packet. In this case legacy mode will be enabled which is described in the following diagram.
 
