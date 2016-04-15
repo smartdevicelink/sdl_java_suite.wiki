@@ -16,7 +16,7 @@ In this diagram we see how each app will talk with the router service. After an 
 
 ##Determining Which Packets Have Priority
 
-![How packets are wrote out](http://i.imgur.com/DqWZQGB.png)
+![How packets are wrote out](http://i.imgur.com/PLZl2PO.png)
 
 The router service only contains a single RFCOMM channel connection to the head unit which means it is only able send a serial line of bytes that form complete packets. The service therefore gives each packet a weight or priority based on the original timestamp of packet's request and size. It will favor packets that are small or have been waiting the longest to increase the overall average latency. Each app keeps a serial queue of packets that it wishes to send out to avoid them arriving out-of-order. The router service is notified when there is a new packet in any queue awaiting being wrote out. After the packet is sent, the router service will query all the apps for the packet in the front of their respective queues. It compares the priority of each of these packets and sends out the one with the highest value. It repeats this process until no packets are left to send and awaits to be notified again.
 
