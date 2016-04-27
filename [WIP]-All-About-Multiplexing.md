@@ -119,13 +119,13 @@ While the currently SDL library doesn't include a base service to extend upon, i
 Your implementation of the SDL Service/Activity will also need to watch for the FORCE_TRANSPORT_CONNECTED intent extra. For a service it would be in the onStart method like this:
 
 ````java
-public int onStartCommand(Intent intent, int flags, int startId) {
-    if (intent != null) {
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
         if(proxy == null){
-            startProxy();
-        }else if(intent.hasExtra(SdlBroadcastReceiver.FORCE_TRANSPORT_CONNECTED)){
-    	    proxy.forceOnConnected();
-        }
-    }
-}
+            startProxy(); //Method to start your proxy instance
+        }else if (intent != null && intent.hasExtra(SdlBroadcastReceiver.FORCE_TRANSPORT_CONNECTED)){
+        	proxy.forceOnConnected();
+		}
+        return START_STICKY;
+	}
 ````
