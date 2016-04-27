@@ -120,12 +120,6 @@ While the currently SDL library doesn't include a base service to extend upon, i
 		    startIntent.putExtra(FORCE_TRANSPORT_CONNECTED, true);
 		    context.startService(startIntent);
 	   }
-
-	    @Override
-	    public void onSdlDisabled(Context context) {   //This should END the SDL Service lifecycle
-		    Intent startIntent = new Intent(context, SdlService.class);
-		    context.stopService(startIntent);	
-	    }
 ````
 
 Your implementation of the SDL Service/Activity will also need to watch for the FORCE_TRANSPORT_CONNECTED intent extra. For a service it would be in the onStart method like this:
