@@ -121,9 +121,12 @@ Your implementation of the SDL Service/Activity will also need to watch for the 
 ````java
 public int onStartCommand(Intent intent, int flags, int startId) {
     if (intent != null) {
-        startProxy();
-    	if(intent.hasExtra(SdlBroadcastReceiver.FORCE_TRANSPORT_CONNECTED)){
-    		proxy.forceOnConnected();
+        if(proxy == null){
+            startProxy();
+        }else{
+    	    if(intent.hasExtra(SdlBroadcastReceiver.FORCE_TRANSPORT_CONNECTED)){
+    		   proxy.forceOnConnected();
+            }
         }
     }
 }
