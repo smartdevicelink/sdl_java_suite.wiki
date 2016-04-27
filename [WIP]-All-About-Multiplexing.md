@@ -123,10 +123,8 @@ public int onStartCommand(Intent intent, int flags, int startId) {
     if (intent != null) {
         if(proxy == null){
             startProxy();
-        }else{
-    	    if(intent.hasExtra(SdlBroadcastReceiver.FORCE_TRANSPORT_CONNECTED)){
-    		   proxy.forceOnConnected();
-            }
+        }else if(intent.hasExtra(SdlBroadcastReceiver.FORCE_TRANSPORT_CONNECTED)){
+    	    proxy.forceOnConnected();
         }
     }
 }
