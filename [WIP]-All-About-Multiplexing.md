@@ -67,12 +67,6 @@ If you already have a specific broadcast receiver for SDL, skip to step 2 in the
 		    startIntent.putExtra(FORCE_TRANSPORT_CONNECTED, true);
 		    context.startService(startIntent);
 	   }
-
-	    @Override
-	    public void onSdlDisabled(Context context) {
-		    Intent startIntent = new Intent(context, SdlService.class);
-		    context.stopService(startIntent);	
-	    }
     ```
 4. Make sure if you overwrite onReceive that you call super.onReceive(), _**this is required.**_
 
