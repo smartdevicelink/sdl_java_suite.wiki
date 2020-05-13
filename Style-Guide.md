@@ -64,9 +64,7 @@ sdlManager , sdlmanager, Sdlmanager
 Methods and local variables should be camel-case starting with a lower-case letter. For Example,
 
 ```java
-// Function and variable names
 String myVariable;
-
 public void myFunctionShouldBeNamedLikeThis(Object myVariable) {
 }
 ````
