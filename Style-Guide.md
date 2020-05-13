@@ -1,7 +1,7 @@
 # Android Style Guide
 
 # Copyright should be at the top of all files in a comment block before all code.
-f
+
 ```java
 /*
  * Copyright (c) 2019 Livio, Inc.
