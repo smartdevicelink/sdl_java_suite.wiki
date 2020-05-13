@@ -37,6 +37,7 @@
 ```
 ## Naming
 All naming should follow [Google's Java naming conventions](http://google.github.io/styleguide/javaguide.html#s5-naming).
+
 ### Package names
 Package names are all lowercase with consecutive words simply concatenated together. There are no spaces/special characters/underscores.  For example,
 
@@ -48,6 +49,15 @@ NOT
 com.sdl.new_package
 com.sdl.newPackage
 ```
+
+### Class names
+Class names should be written in UpperCamelCase. For Example,
+
+SdlManager, ScreenManager
+
+NOT
+
+sdlManager , sdlmanager
 
 
 ### Functions and variables
