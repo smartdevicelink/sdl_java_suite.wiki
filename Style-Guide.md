@@ -53,12 +53,11 @@ com.sdl.newPackage
 ### Class names
 Class names should be written in UpperCamelCase. For Example,
 ```java
-SdlManager, ScreenManager
+SdlManager
 ```
-
 NOT
 ```java
-sdlManager , sdlmanager
+sdlManager , sdlmanager, Sdlmanager
 ```
 
 ### Functions and variables
