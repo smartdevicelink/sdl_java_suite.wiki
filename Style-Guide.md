@@ -41,10 +41,11 @@ All naming should follow [Google's Java naming conventions](http://google.github
 ### Package names
 Package names are all lowercase with consecutive words simply concatenated together. There are no spaces/special characters/underscores.  For example,
 
+Correct
 ```java
 com.sdl.newpackage
 ```
-NOT
+Wrong
 ```java
 com.sdl.new_package
 com.sdl.newPackage
@@ -52,10 +53,12 @@ com.sdl.newPackage
 
 ### Class names
 Class names should be written in UpperCamelCase. For Example,
+
+Correct
 ```java
 SdlManager
 ```
-NOT
+Wrong
 ```java
 sdlManager , sdlmanager, Sdlmanager
 ```
@@ -68,11 +71,32 @@ String myVariable;
 public void myFunctionShouldBeNamedLikeThis(Object myVariable) {
 }
 ````
+## Spacing
+You should have proper spacing between arguments and keywords. For Example,
+
+Correct
+```java
+if (x == y) {
+    z = 1;
+} else {
+    z = 0;
+}
+```
+Wrong
+```java
+if(x==y)
+{
+    z=1;
+}
+else{
+    z=0;
+}
+```
 
 ## Best Practices
 
 ### Saving instances of services and activities
-Don't save instances of services or activities to pass them around to other classes. It's better to use built in methods (intents, binding, etc) when available. Otherwise, use custom interfaces to pass around.
+Don't save instances of services or activities to pass them around to other classes. It's better to use built-in methods (intents, binding, etc) when available. Otherwise, use custom interfaces to pass around.
 (Code example coming)
 
 ### Static Instances
