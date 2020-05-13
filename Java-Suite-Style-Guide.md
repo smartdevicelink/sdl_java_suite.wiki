@@ -1,4 +1,3 @@
-# Java Suite
 When using Android Studio or IntelliJ, its best to reformat your code using their default "Reformat Code" option. 
 
 ## Copyright should be at the top of all files in a comment block before all code.
