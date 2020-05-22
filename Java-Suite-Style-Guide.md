@@ -4,7 +4,7 @@ When using Android Studio or IntelliJ, its best to reformat your code using thei
 
 ```java
 /*
- * Copyright (c) 2019 Livio, Inc.
+ * Copyright (c) 2020 Livio, Inc.
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -34,6 +34,34 @@ When using Android Studio or IntelliJ, its best to reformat your code using thei
  * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
  */
+```
+
+## Javadocs
+All Classes and methods should have Javadocs add to them. 
+For example,
+
+```java
+/**
+ * Describe the class
+ */
+public class JavaDocsExample {
+    /**
+     * Describe what the function does
+     * @param testVar - Give info on parameter passed
+     * @return - Give information on what is returned
+     */
+    public String testing(String testVar) {
+	return testVar;
+    }
+
+    /**
+     * Describe what the function does
+     */
+    public void testing() {
+
+    }
+}
+
 ```
 ## Naming
 All naming should follow [Google's Java naming conventions](http://google.github.io/styleguide/javaguide.html#s5-naming).
