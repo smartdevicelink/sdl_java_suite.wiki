@@ -99,6 +99,20 @@ String myVariable;
 public void myFunctionShouldBeNamedLikeThis(Object myVariable) {
 }
 ````
+
+### Constants and Enums
+Constants and Enums should be all uppercase and words separated by underscores. For Example:
+
+```java
+public enum HMILevel {
+
+    HMI_FULL("FULL"),
+
+    HMI_LIMITED("LIMITED");
+
+    private final String VALUE;
+}
+```
 ## Spacing
 You should have proper spacing between arguments and keywords. For Example,
 
