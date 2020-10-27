@@ -2,4 +2,4 @@
   * [Android Transport Multiplexing](./Android-Transport-Multiplexing)
 
 ## [Contribute](./Contribute)
-* [Style Guide](./Style Guide)
+* [Style Guide](./Java-Suite-Style-Guide)
